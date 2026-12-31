@@ -106,6 +106,9 @@ test("un objectif est accompli quand toutes ses conditions sont prouvées, pas a
   assert.equal(fini([p("2026-12-05"), sami("2026-12-09"), p("2026-12-10", "echec"), p("2026-12-11", "echec")]), "2026-12-09"); // un fait prouvé ne se perd pas
   assert.equal(fini([p("2026-12-05")], { texte: "être fier" }), null); // invérifiable, donc jamais accompli
   assert.equal(progres(eleve([p("2026-12-05")], [but("2026-12-01")])).objectif, null); // sans condition : refusé, pas accompli d'office
+  const a = eleve([], [but("2026-12-01", { texte: "puzzle", act: "261201-ordre" }, { texte: "panier", act: "261202-panier" }, { texte: "rien", act: "261203-rien" })]);
+  for (const [f, g] of [["261201-ordre", "lire"], ["261202-panier", "reparer"]]) { mkdirSync(join(a, "sujets/s/activites", f), { recursive: true }); writeFileSync(join(a, "sujets/s/activites", f, "consigne.md"), `---\ntitre: T\ngeste: ${g}\n---\n`); }
+  assert.deepEqual(progres(a).erreurs.map((e) => e.match(/2612\d\d-\w+/)![0]), ["261201-ordre", "261203-rien"]); // une étape impossible à prouver est signalée
 });
 
 test("la fête a lieu une seule fois, et jamais pour un acquis d'avant l'objectif", () => {

@@ -9,6 +9,7 @@ Détaille seulement les deux prochaines semaines.
 ## Chercher sur internet
 Une ressource principale par étape, deux au plus. Documentation officielle d'abord. Ouvre la page avant de la citer.
 Note à côté du lien : version, date de consultation, passage à lire, raison du choix.
+Pas d'accès à internet ? Écris « à choisir » et avance : une ressource ne retarde jamais la première activité.
 ## Choisir la forme du travail
 Totalement libre, selon l'objectif : voir `equipe/activites.md`. Regarde d'abord dans le profil ce qui a tenu pour lui.
 ## Écris

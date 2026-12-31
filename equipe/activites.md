@@ -30,7 +30,7 @@ ecran: pratiquer
 fichier: ./panier.js
 ---
 ```
-puis l'énoncé, `**Réussi quand** : …`, et `## Indice 1` à `## Indice 5`. `./x` : dans l'activité ; sinon depuis `apprenant/`.
+puis l'énoncé, `**Réussi quand** : …`, et un à cinq indices, `## Indice 1`, `## Indice 2`…, du plus vague au plus précis. `./x` : dans l'activité ; sinon depuis `apprenant/`.
 - `questions.json` : `[{"q":"…","choix":["a","b"],"juste":1,"pourquoi":"…"}]`, `juste` accepte une liste. Sans `choix`, réponse libre dans `reponse.md` ; réponds dans `retour.md`.
 - `page.html` : un seul fichier, sans réseau, jouable au clavier. 3D : `import * as T from "/lib/three.module.js"`. À la fin : `parent.postMessage({type:"fini", donnees:{coups, erreurs}}, "*")`.
 - `tests.js` ou `tests.py` : ajouté après le code, une exception vaut échec. Essaie-le sur ta solution.

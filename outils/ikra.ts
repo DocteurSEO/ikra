@@ -147,6 +147,11 @@ function objectifs(a: string, comps: any[], ps: Preuve[], erreurs: string[]): Ob
       const comp = comps.find((k) => k.id === c?.comp);
       if (c?.comp ? !comp : c?.niveau || !(c?.act || c?.juge)) dire(c?.comp ? `compétence inconnue ${c.comp}` : `condition « ${c?.texte} » invérifiable, ajoute comp et niveau, act ou juge`);
       const p = c?.niveau || !(c?.act || c?.juge || comp) ? null : ps.find((p) => note(p) && fait(p) && jour(p) >= cree && (!c.act || p.act === c.act) && (!c.juge || p.juge === c.juge) && (!c.comp || p.comp.includes(c.comp)));
+      if (c?.act && !p) { // une étape que rien ne pourra jamais prouver
+        const s = liste(join(a, "sujets")).find((s) => existsSync(join(a, "sujets", s, "activites", c.act, "consigne.md")));
+        if (!s) dire(`activité inconnue ${c.act}`);
+        else if (entete(lu(join(a, "sujets", s, "activites", c.act, "consigne.md")), "geste") === "lire") dire(`« ${c.act} » fait lire ou choisir, ça ne prouve pas une étape : vise une activité où il fait ou répare`);
+      }
       return { texte: String(c?.texte ?? comp?.nom ?? "…"), fait: (c?.niveau ? comp?.depuis[c.niveau] : p && jour(p)) ?? null };
     });
     if (!cree || !date(o.date)) dire("« cree » et « date » s'écrivent AAAA-MM-JJ");

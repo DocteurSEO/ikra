@@ -106,6 +106,7 @@ function interfaceUi(port: number, execution: string) {
     try {
       const u = new URL(q.url!, moi), p = decodeURIComponent(u.pathname), f = u.searchParams.get("f") ?? "", o = q.headers.origin;
       // Host : contre le détournement DNS. Origin : contre un autre site, ou le code de l'apprenant.
+      if (q.headers.host === `localhost:${port}` && q.method === "GET" && p === "/") { r.writeHead(302, { Location: moi }); return void r.end(); } // adresse tapée de mémoire
       if (q.headers.host !== `127.0.0.1:${port}`) return rendre(r, 403, "hôte refusé");
       if (o ? o !== moi : q.method !== "GET") return rendre(r, 403, "origine refusée");
       if (q.method === "GET") {

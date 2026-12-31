@@ -1,9 +1,9 @@
 # Formats
-`bun outils/ikra.ts nouveau <sujet>` crée tous ces fichiers, blocs auto compris. Remplis-les, ne les recrée pas.
+`bun outils/ikra.ts nouveau <sujet>` crée tous ces fichiers, blocs auto compris, sauf la fiche du projet et les notions. Remplis-les, ne les recrée pas.
 ## apprenant/profil.md (30 lignes)
 Qui ; But ; Pourquoi ce sujet ; Cadence réelle ; Intérêts ; Risque d'abandon ; `## Ce qui tient, par forme` avec un bloc auto ; `## Ce qui marche, ce qui bloque` (daté, preuves citées) ; `## Ses consignes, mot pour mot`.
 ## apprenant/projets/<projet>.md (20 lignes)
-Utilisateur nommé ; Scène finale ; Version du premier jour ; Hors périmètre. Le code vit à côté, dans `apprenant/projets/<projet>/`, avec son propre dépôt git.
+`<projet>` : un ou deux mots, `devis`, `carnet-de-courses`. Utilisateur nommé ; Scène finale ; Version du premier jour ; Hors périmètre. Le code vit à côté, dans `apprenant/projets/<projet>/`, avec son propre dépôt git.
 ## apprenant/index.md
 ```
 ---
@@ -11,7 +11,7 @@ maj: 2027-01-05
 schema: 1
 sujet_actif: javascript
 ---
-# <Prénom>, état
+# État
 **But** : … **Projet** : … **Rythme** : …
 **Lui parler** : trois consignes au plus.
 ## Reprendre ici
@@ -35,4 +35,4 @@ Née d'une erreur réelle : l'erreur vécue, l'explication sur le projet, la que
 ## apprenant/sujets/<sujet>/activites/index.md
 `# Activités`, puis un bloc auto.
 ## apprenant/journal/AAAA-MM.md
-`## 2027-01-05, 55 min`, puis **Fait**, **Décidé et pourquoi**, **Ensuite**.
+`## 2027-01-05, 55 min` (durée si tu la connais), puis **Fait**, **Décidé et pourquoi**, **Ensuite**.
