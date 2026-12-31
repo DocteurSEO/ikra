@@ -1,0 +1,15 @@
+{
+  "id": "oral",
+  "titre": "À voix haute",
+  "resume": "S'enregistrer, se réécouter, comparer ses prises. Le son reste dans la page : ni fichier, ni envoi.",
+  "quand": "langue, exposé, entretien, plaidoirie, chant, instrument",
+  "params": {
+    "oral": { "defaut": "./oral.json", "aide": "{texte?, langue?, secondes?, criteres: [\"une chose qu'on entend ou pas\"]}. Avec « langue » (es-ES), une voix de l'ordinateur lit « texte » comme modèle" }
+  },
+  "lit": ["{oral}"],
+  "ecrit": [],
+  "note": {
+    "resultat": "prise, duree (s), pauses (silences de plus de 0,6 s), entendu, pas_entendu. Il se juge lui-même : ce n'est pas une preuve. Fais-lui jouer la scène devant quelqu'un (juge externe), ou réponds-lui dans la langue et évalue l'échange"
+  },
+  "raccourcis": { "Mod+Enter": "enregistrer" }
+}

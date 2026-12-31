@@ -1,0 +1,5 @@
+[
+  {"id": "es.passe", "nom": "Raconter au passé", "prerequis": [], "etape": 1},
+  {"id": "es.temps", "nom": "Dire quand", "prerequis": [], "etape": 1},
+  {"id": "es.ecoute", "nom": "Comprendre à l'oreille", "prerequis": ["es.passe"], "etape": 1}
+]

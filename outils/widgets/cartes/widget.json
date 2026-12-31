@@ -1,0 +1,17 @@
+{
+  "id": "cartes",
+  "titre": "Cartes",
+  "resume": "Série de cartes à retrouver de mémoire, au clavier. Une carte ratée revient dans la série.",
+  "quand": "rappel dû (« À revoir » dans l'index du sujet), vocabulaire, définitions, formules, gestes à nommer",
+  "params": {
+    "cartes": { "defaut": "./cartes.json", "aide": "[{recto, verso, accepte?, comp, pourquoi?}]. Un paquet commun marche aussi : sujets/<sujet>/cartes.json" },
+    "comp": { "defaut": "", "aide": "compétences à garder, séparées par des virgules : recopie « À revoir »" },
+    "combien": { "defaut": 15, "aide": "cartes au plus dans la série" }
+  },
+  "lit": ["{cartes}"],
+  "ecrit": [],
+  "note": {
+    "reponse": "premier essai de chaque carte : n, comp, certitude, ok, ecrit",
+    "resultat": "fin de série : premier_coup, par_comp, ratees, contestees. À toi d'en faire UNE preuve par compétence : ctx rappel, geste faire, juge tests, aide 0 ; res ok si tout est juste du premier coup, partiel à partir de la moitié, echec en dessous. Relis d'abord les réponses contestées. La prochaine date se calcule ensuite toute seule"
+  }
+}

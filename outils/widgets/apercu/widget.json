@@ -1,0 +1,17 @@
+{
+  "id": "apercu",
+  "titre": "Aperçu",
+  "resume": "Montre la page web de l'apprenant pendant qu'il l'écrit, avec sa console et des tests.",
+  "quand": "projet web : HTML, CSS, JavaScript de page",
+  "params": {
+    "dossier": { "requis": true, "aide": "rempli par « activite »" },
+    "page": { "defaut": "./index.html", "aide": "la page à montrer. Ses fichiers .css et .js voisins sont suivis tout seuls. « fichier » reste celui que l'éditeur ouvre" },
+    "tests": { "defaut": "", "aide": "./tests.js : lancé dans la page, une exception vaut échec. document, getComputedStyle et await marchent" }
+  },
+  "lit": ["{page}", "{tests}", "les .css et .js que la page appelle"],
+  "ecrit": ["{dossier}/page.html"],
+  "note": {
+    "verification": "ok, erreur : résultat des tests. page.html est fabriqué par ce widget, n'y touche pas. Limites : ni internet, ni stockage, ni import ; images en SVG écrit dans la page"
+  },
+  "raccourcis": { "Mod+Enter": "verifier" }
+}

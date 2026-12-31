@@ -49,16 +49,15 @@ export function ecran() {
   if (nom) { const f = lieuEcran(String(nom)); if (f) modele = json(f); else erreurs.push(`écran « ${nom} » inconnu`); }
   const communs: any = { ...modele, ...e, ...tete, dossier: d };
   const colonnes = (e.colonnes ?? modele.colonnes ?? []).map((c: any[]) => c.map((w) => {
-    const o = typeof w === "string" ? { widget: w } : w, ou = lieuWidget(String(o.widget));
-    if (!ou) { erreurs.push(`widget « ${o.widget} » inconnu`); return null; }
-    const m = json(join(ou, "widget.json")), params: any = {};
+    const o = typeof w === "string" ? { widget: w } : w, id = String(o.widget), ou = lieuWidget(id), params: any = {}; let m: any;
+    try { if (!ou) throw Error("ce widget n'existe pas"); m = json(join(ou, "widget.json")); } catch (x: any) { return { widget: id, titre: id, params, ecrit: [], raccourcis: {}, panne: (ou ? "widget.json illisible, " : "") + x.message }; } // il occupe sa place, ses voisins vivent
     for (const [k, r] of Object.entries<any>(m.params ?? {})) {
       params[k] = o[k] ?? communs[k] ?? r.defaut;
       if (typeof params[k] === "string" && params[k].startsWith("./")) params[k] = d + params[k].slice(1); // fichier rangé dans l'activité
       if (r.requis && (params[k] == null || params[k] === "")) erreurs.push(`${o.widget} : réglage « ${k} » manquant`);
     }
     const ecrit = (m.ecrit ?? []).map((t: string) => t.replace(/\{(\w+)\}/g, (_, k) => params[k] ?? "?")).filter((t: string) => !t.includes("?"));
-    return { widget: m.id, titre: m.titre, params, ecrit, raccourcis: m.raccourcis ?? {} };
+    return { widget: id, titre: m.titre ?? id, params, ecrit, raccourcis: m.raccourcis ?? {} };
   }).filter(Boolean));
   if (colonnes.flat().length > 4) erreurs.push("quatre widgets au plus par écran");
   return { nom, titre: e.titre ?? tete.titre ?? modele.titre ?? "", largeurs: e.largeurs ?? modele.largeurs, activite: e.activite, colonnes, erreurs };
@@ -84,7 +83,7 @@ function noter({ activite, ...ev }: any) { // l'activité vient du widget : l'é
     `- Exécutions : ${ex.length}, ratées : ${ex.filter((l) => !l.ok).length}`, `- Dernière erreur : ${court(ex.findLast((l) => !l.ok)?.erreur) || "aucune"}`,
     `- Tests : ${v ? (v.ok ? "réussis" : "ratés, " + court(v.erreur)) : "pas lancés"}`, `- Indices ouverts : ${Math.max(0, ...de("indice").map((l) => l.n))}`,
     ...(q.length ? [`- Réponses : ${q.map((l) => `n°${l.n} ${l.ok == null ? "à lire dans reponse.md" : l.ok ? "juste" : "fausse"} (${l.certitude ?? "sans pari"})`).slice(-10).join(" ; ")}`] : []),
-    ...(r ? [`- Résultat annoncé par la page (preuve faible, à vérifier) : ${court(JSON.stringify(r.donnees))}`] : [])].join("\n") + "\n");
+    ...(r ? [`- Résultat ${r.widget === "page" ? "annoncé par la page (preuve faible, à vérifier)" : `du widget « ${r.widget} »`} : ${court(JSON.stringify(r.donnees))}`] : [])].join("\n") + "\n");
 }
 
 // ---------- Service ----------
@@ -97,6 +96,7 @@ const fichier = (r: R, p: string, h = {}) => (existsSync(p) && statSync(p).isFil
 const paquet = (base: string, p: string) => { if (!existsSync(base)) return join(base, p); const b = realpathSync(base); return confine(b, p); };
 const corps = async (q: IncomingMessage, max = 2e6) => { const m: Buffer[] = []; let n = 0; for await (const c of q) { n += c.length; if (n > max) throw new Error("trop long"); m.push(c); } return Buffer.concat(m); };
 
+const permis = new Set(["interface.json", "compagnon.json"]); // plus ce que déclarent les écrans déjà montrés : une réponse tapée juste avant un changement d'écran arrive après lui
 function interfaceUi(port: number, execution: string) {
   const moi = `http://127.0.0.1:${port}`, abonnes = new Set<R>();
   const surveiller = () => watch(BASE, { recursive: true }, (_, f) => { for (const a of abonnes) a.write(`data: ${JSON.stringify(String(f ?? "").replaceAll("\\", "/"))}\n\n`); });
@@ -114,7 +114,7 @@ function interfaceUi(port: number, execution: string) {
         if (p === "/interface.css") return existsSync(abs("interface.css")) ? fichier(r, abs("interface.css")) : rendre(r, 200, "", { "Content-Type": "text/css" });
         if (p.startsWith("/lib/")) return fichier(r, paquet(join(OUTILS, "node_modules"), p.slice(5)));
         const w = p.match(/^\/widgets\/([\w-]+)\/widget\.js$/); if (w) return fichier(r, join(lieuWidget(w[1]) ?? OUTILS, "widget.js"));
-        if (p === "/ecran") return enJson(r, { ...ecran(), execution });
+        if (p === "/ecran") { const e = ecran(); for (const w of e.colonnes.flat() as any[]) w.ecrit.forEach((x: string) => permis.add(x)); return enJson(r, { ...e, execution }); }
         if (p === "/activites") return enJson(r, activites());
         if (p === "/progres") return enJson(r, progres(BASE, activites()));
         if (p === "/lire") { const a = abs(f); return enJson(r, { texte: existsSync(a) ? txt(a) : "", existe: existsSync(a), version: version(a) }); }
@@ -125,7 +125,7 @@ function interfaceUi(port: number, execution: string) {
         if (p === "/noter") { if (b.length > 20000) return rendre(r, 413, "trop long"); noter(JSON.parse(b.toString())); return rendre(r, 200, "ok"); }
         if (p === "/ouvrir") { const a = b.toString(); if (a && !existsSync(abs(dossier(a) + "/consigne.md"))) return rendre(r, 400, "activité inconnue"); ecrire(abs("ecran.json"), JSON.stringify(a ? { activite: a } : { ecran: "accueil" }) + "\n"); return rendre(r, 200, "ok"); }
         if (p === "/ecrire") {
-          if (!["interface.json", "compagnon.json"].includes(f) && !ecran().colonnes.flat().some((w: any) => w.ecrit.includes(f))) return rendre(r, 403, "fichier non déclaré dans « ecrit »");
+          if (!permis.has(f) && !ecran().colonnes.flat().some((w: any) => w.ecrit.includes(f))) return rendre(r, 403, "fichier non déclaré dans « ecrit »");
           const a = abs(f), avant = version(a), conflit = avant !== "0" && avant !== u.searchParams.get("v");
           if (conflit) ecrire(a + ".autre-version", readFileSync(a)); // l'IA a écrit entre-temps : on garde les deux
           ecrire(a, b); return enJson(r, { version: version(a), conflit });

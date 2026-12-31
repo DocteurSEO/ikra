@@ -1,0 +1,6 @@
+[
+  { "faire": "Plie la feuille en trois parties égales dans sa longueur, sans la règle.", "attention": "ne marque les plis qu'à la fin.", "minutes": 1 },
+  { "faire": "Déplie, puis mesure la partie du haut.", "mesure": "Partie du haut", "unite": "mm", "vise": 99, "tolerance": 2 },
+  { "faire": "Mesure la partie du milieu.", "mesure": "Partie du milieu", "unite": "mm", "vise": 99, "tolerance": 2 },
+  { "faire": "Mesure la partie du bas.", "mesure": "Partie du bas", "unite": "mm", "vise": 99, "tolerance": 2 }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "modele",
+  "titre": "Estimer",
+  "resume": "Squelette à copier pour fabriquer un widget. Marche tel quel : une question, une réponse chiffrée, une tolérance.",
+  "raison": "besoin vu dans les preuves AAMMJJ-n et AAMMJJ-n",
+  "quand": "à copier, voir equipe/outilleur.md",
+  "params": {
+    "donnees": { "defaut": "./donnees.json", "aide": "{question, attendu, tolerance}" }
+  },
+  "lit": ["{donnees}"],
+  "ecrit": [],
+  "note": {
+    "reponse": "n, ok, ecrit. Preuve : geste faire, juge tests",
+    "resultat": "essais"
+  }
+}

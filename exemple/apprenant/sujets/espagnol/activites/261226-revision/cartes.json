@@ -1,0 +1,10 @@
+[
+  { "recto": "**J'ai mangé** une pomme hier. (comer)", "verso": "comí", "accepte": ["yo comí"], "comp": "es.passe", "pourquoi": "Verbe en -er : la terminaison est « í », avec l'accent." },
+  { "recto": "**J'ai parlé** avec ma mère. (hablar)", "verso": "hablé", "accepte": ["yo hablé"], "comp": "es.passe", "pourquoi": "Sans accent, « hable » veut dire autre chose : « que je parle »." },
+  { "recto": "**Je suis allé** au marché. (ir)", "verso": "fui", "accepte": ["yo fui"], "comp": "es.passe", "pourquoi": "Irrégulier, et sans accent. « Ser » a la même forme." },
+  { "recto": "**J'ai acheté** du pain. (comprar)", "verso": "compré", "accepte": ["yo compré"], "comp": "es.passe" },
+  { "recto": "**J'ai fait** la cuisine. (hacer)", "verso": "hice", "accepte": ["yo hice"], "comp": "es.passe", "pourquoi": "Irrégulier : le a devient i." },
+  { "recto": "Comment dit-on **hier** ?", "verso": "ayer", "comp": "es.temps" },
+  { "recto": "Comment dit-on **la semaine dernière** ?", "verso": "la semana pasada", "comp": "es.temps" },
+  { "recto": "Comment dit-on **avant-hier** ?", "verso": "anteayer", "accepte": ["antes de ayer"], "comp": "es.temps" }
+]

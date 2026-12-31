@@ -1,0 +1,16 @@
+{
+  "id": "trous",
+  "titre": "Texte à trous",
+  "resume": "Un texte ou un code à compléter de mémoire. Avec « langue », une voix de l'ordinateur le lit : c'est une dictée.",
+  "quand": "langue, dictée, loi, poème, formule, code à compléter",
+  "params": {
+    "texte": { "defaut": "./trous.md", "aide": "du Markdown où chaque trou s'écrit {{réponse}} ou {{réponse|autre réponse}}. Dans un bloc de code, la réponse doit être exacte" },
+    "langue": { "defaut": "", "aide": "es-ES, en-GB, ar… : ajoute un bouton « Écouter » par paragraphe" }
+  },
+  "lit": ["{texte}"],
+  "ecrit": [],
+  "note": {
+    "reponse": "premier essai de chaque trou : n, certitude, ok, ecrit",
+    "resultat": "premier_coup, essais, solution_vue. Preuve : geste faire, juge tests ; aide 5 si solution_vue"
+  }
+}

@@ -2,7 +2,8 @@
 const cache = new Map(), suiveurs = new Map(), montes = new Map(), neufs = {}, $ = (s) => document.querySelector(s), racine = document.documentElement;
 const post = (u, b) => fetch(u, { method: "POST", body: b }).then((r) => (r.ok ? r : r.text().then((t) => { throw Error(t); })));
 const alerter = (t) => { $("#alerte").textContent = t; };
-const prevenir = (f, sauf) => suiveurs.get(f)?.forEach((fn) => fn !== sauf && fn(cache.get(f).texte));
+const appeler = (fn, t) => { try { fn(t); } catch (x) { console.error(x); alerter(`Un widget n'a pas su lire un fichier : ${x.message}`); } }; // ses voisins continuent
+const prevenir = (f, sauf) => suiveurs.get(f)?.forEach((fn) => fn !== sauf && appeler(fn, cache.get(f).texte));
 const marked = import("/lib/marked/lib/marked.esm.js").catch(() => null); // absent : le texte brut suffit
 let execution = "", parMoi = false;
 
@@ -106,11 +107,12 @@ async function dessiner() {
   for (const c of e.colonnes) {
     const els = []; grille.push(els);
     for (const w of c) {
-      const cle = JSON.stringify([e.activite, w.widget, w.params, neufs[w.widget]]); vus.add(cle);
+      const cle = JSON.stringify([e.activite, w.widget, w.params, neufs[w.widget], w.panne]); vus.add(cle);
       if (!montes.has(cle)) {
         const el = document.createElement("section"), menage = []; el.setAttribute("aria-label", w.titre); el.dataset.widget = w.widget;
         const m = { el, api: {}, menage, w }; montes.set(cle, m);
-        try { m.api = (await (await import(`/widgets/${w.widget}/widget.js${neufs[w.widget] ? "?" + neufs[w.widget] : ""}`)).default(el, contexte(w, menage, e.activite))) ?? {}; } catch (x) { el.textContent = `Le widget « ${w.widget} » est en panne : ${x.message}`; }
+        const montage = (async () => { try { if (w.panne) throw Error(w.panne); m.api = (await (await import(`/widgets/${w.widget}/widget.js${neufs[w.widget] ? "?" + neufs[w.widget] : ""}`)).default(el, contexte(w, menage, e.activite))) ?? {}; } catch (x) { el.textContent = `Le widget « ${w.widget} » est en panne : ${x.message}`; } })();
+        await Promise.race([montage, new Promise((r) => setTimeout(r, 4000))]); // un widget lent ou bloqué ne retient pas les autres
       } else montes.get(cle).api.actualiser?.();
       els.push(montes.get(cle).el);
     }
@@ -134,7 +136,7 @@ async function dessiner() {
   if (change && dessine && !parMoi && $("#titre").textContent) annoncer(`Nouvel écran : ${e.titre || "préparé par ton IA"}`);
   $("#titre").textContent = e.titre; document.title = e.titre ? `${e.titre} · Ikra` : "Ikra"; // en dernier : le titre ne ment jamais sur ce qui est affiché
   if (change && parMoi) $("#titre").focus({ preventScroll: true }); parMoi = false;
-  for (const [k, m] of montes) if (!vus.has(k)) { m.api.demonter?.(); m.menage.forEach((f) => f()); montes.delete(k); }
+  for (const [k, m] of montes) if (!vus.has(k)) { montes.delete(k); m.menage.forEach((f) => f()); try { m.api.demonter?.(); } catch (x) { console.error(x); } }
 }
 addEventListener("keydown", (e) => {
   const t = (e.ctrlKey || e.metaKey ? "Mod+" : "") + e.key;
@@ -145,7 +147,7 @@ addEventListener("beforeunload", (e) => { if ([...cache.values()].some((c) => c.
 // ---------- Ton IA : on ne montre que ce qu'on observe ----------
 // « attend » vient de « ui.ts attends » (ia.json). « écrit » : un fichier a changé sans que cette page l'ait écrit.
 let signe = 0, prepare = false, attend = 0;
-const DICI = /(^|\/)(trace\.jsonl|en-cours\.md|ecran\.json|interface\.json|compagnon\.json|ia\.json|\.[^/]*)$|\.(tmp|autre-version)$/;
+const DICI = /(^|\/)(trace\.jsonl|en-cours\.md|ecran\.json|interface\.json|compagnon\.json|fetes\.json|ia\.json|\.[^/]*)$|\.(tmp|autre-version)$/;
 function presence() {
   const s = (Date.now() - signe) / 1000, ecrit = signe && s < 12;
   const [etat, texte] = ecrit ? ["ecrit", prepare ? "Ton IA prépare une activité" : "Ton IA écrit"] : attend > Date.now() ? ["la", "Ton IA attend ton signal"] : signe ? ["", s < 90 ? "Ton IA vient d'écrire" : `Ton IA a écrit il y a ${Math.round(s / 60)} min`] : ["", "Aucun signe de ton IA pour l'instant"];

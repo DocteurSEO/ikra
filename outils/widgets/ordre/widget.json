@@ -1,0 +1,16 @@
+{
+  "id": "ordre",
+  "titre": "Remettre dans l'ordre",
+  "resume": "Des lignes mélangées à remettre dans l'ordre, à la souris ou aux flèches.",
+  "quand": "premier contact avec un code, un geste, une procédure, une chronologie, une phrase",
+  "params": {
+    "ordre": { "defaut": "./ordre.json", "aide": "[\"première ligne\", \"deuxième\"…], dans le bon ordre : le widget mélange. Un seul ordre doit être juste ; deux lignes identiques s'échangent" },
+    "code": { "defaut": false, "aide": "true : police de code, espaces gardés" }
+  },
+  "lit": ["{ordre}"],
+  "ecrit": [],
+  "note": {
+    "reponse": "premier essai : certitude, ok, a_leur_place",
+    "resultat": "ordre trouvé : essais. Preuve : geste lire (reconnaître n'est pas produire), juge tests"
+  }
+}

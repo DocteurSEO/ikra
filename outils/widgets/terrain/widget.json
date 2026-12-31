@@ -1,0 +1,16 @@
+{
+  "id": "terrain",
+  "titre": "Sur le terrain",
+  "resume": "Un travail à faire de ses mains, étape par étape, lisible de loin : minuteur, mesures avec tolérance, bilan écrit.",
+  "quand": "cuisine, bois, électricité, couture, sport, laboratoire, instrument : tout ce qui se passe hors écran",
+  "params": {
+    "dossier": { "requis": true, "aide": "rempli par « activite »" },
+    "etapes": { "defaut": "./etapes.json", "aide": "[{faire, attention?, minutes?, mesure?, unite?, vise?, tolerance?}]. Une étape avec « vise » demande un nombre et le compare" }
+  },
+  "lit": ["{etapes}"],
+  "ecrit": ["{dossier}/reponse.md"],
+  "note": {
+    "reponse": "une mesure : n (étape), ok (dans la tolérance), ecrit",
+    "resultat": "mesures, ratees, essai. Mesure déclarée par lui : avant de noter une preuve, demande une photo ou l'avis d'une personne présente (juge externe). Son bilan est dans reponse.md"
+  }
+}

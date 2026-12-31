@@ -6,7 +6,7 @@
 
 Les vidéos de dix heures et les cours qu'on ne finit jamais, on connaît. Ikra est un simple dossier. Tu l'ouvres avec ton IA, et elle devient ton coach, ton prof et ton atelier. Peu importe ce que tu veux apprendre, elle s'adapte à toi.
 
-![L'atelier : une consigne, un éditeur de code et son exécution](docs/pratiquer.png)
+![Le tableau de bord : un objectif, ce qui est prouvé, la prochaine activité et un petit fennec qui fête une réussite](docs/accueil.png)
 
 ## Commencer
 
@@ -20,14 +20,18 @@ Envie de voir avant ? `bun outils/ui.ts demo` (ou `node outils/ui.ts demo`). Pou
 
 ## Ce que ça change
 
+- **Un objectif, et une vraie fête.** Ton tableau de bord montre ton but, ce que tu as déjà prouvé et le prochain pas. Quand l'objectif est atteint, ça se fête.
+- **Un compagnon.** Un petit fennec grandit avec les compétences que tu prouves. Il ne te reproche jamais une absence. Tu peux le nommer, ou le masquer.
+- **Une interface qui s'adapte à toi.** Texte plus grand, autres couleurs, nouvel outil : demande à ton IA, elle change l'atelier pour toi.
 - **Un vrai projet dès le premier jour.** Le tien. Le programme, c'est ton projet découpé en étapes.
-- **La forme qui te convient.** Exercice, quiz, bug à réparer, jeu en 2D, scène en 3D : ton IA fabrique ce qu'il te faut, quand il le faut.
+- **La forme qui te convient.** Quiz, cartes de révision, dictée, bug à réparer, page web en direct, jeu en 2D, scène en 3D, geste à faire de tes mains, oral enregistré : ton IA fabrique ce qu'il te faut, quand il le faut.
 - **Un niveau qui ne ment pas.** Il se calcule à partir de ce que tu réussis sans aide, puis à nouveau des semaines plus tard. Ni toi ni l'IA ne pouvez l'écrire à la main.
 - **Des indices avant les réponses.** L'IA n'écrit pas à ta place ce que tu es venu apprendre.
 - **Une mémoire qui t'appartient.** Tout tient dans des fichiers lisibles, sur ta machine. Tu changes d'IA, ton parcours te suit.
 
 | | |
 |---|---|
+| ![Un éditeur de code, un pari sur le résultat, puis l'exécution](docs/pratiquer.png) | ![Une carte de révision en espagnol](docs/cartes.png) |
 | ![Un jeu 2D où l'on trie des pains à la main](docs/jeu-2d.png) | ![Une scène 3D qui compare trois programmes](docs/jeu-3d.png) |
 
 ## Ce qu'il te faut
@@ -43,7 +47,7 @@ Dans l'atelier, JavaScript, Python et C s'exécutent directement dans le navigat
 AGENTS.md     la porte d'entrée : dit à l'IA quoi lire, et rien de plus
 equipe/       les rôles : coach, concepteur, tuteur, examinateur, outilleur
 outils/       l'atelier et ses widgets, la mémoire
-exemple/      quatre activités de démonstration
+exemple/      dix activités de démonstration, avec une apprenante inventée
 apprenant/    toi : ton but, ton projet, tes preuves (créé au premier lancement)
 ```
 
@@ -55,7 +59,7 @@ Ton IA ne relit jamais tout. Elle ouvre un index, trouve ce qu'il lui faut, et g
 
 ## Où on en est
 
-Version 0.1, toute jeune. L'atelier est testé dans Chrome sur macOS ; Windows, Linux, Firefox et Safari ne le sont pas encore. Personne n'a encore mesuré si on apprend mieux avec Ikra. Si tu l'essaies, [raconte-nous](https://github.com/DocteurSEO/ikra/issues) ce qui t'a aidé et ce qui t'a perdu.
+Version 0.2, toute jeune. L'atelier est testé dans Chrome sur macOS ; Windows, Linux, Firefox et Safari ne le sont pas encore. Personne n'a encore mesuré si on apprend mieux avec Ikra. Si tu l'essaies, [raconte-nous](https://github.com/DocteurSEO/ikra/issues) ce qui t'a aidé et ce qui t'a perdu.
 
 Pourquoi des indices plutôt que des réponses ? Dans [une étude sur près de 1 000 lycéens](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/), une IA sans garde-fou améliorait l'entraînement mais faisait baisser l'examen passé sans elle.
 
@@ -64,7 +68,10 @@ Pourquoi des indices plutôt que des réponses ? Dans [une étude sur près de 1
 
 ```
 bun test outils/ikra.test.ts
-bun outils/essai-chrome.ts
+bun outils/essai-chrome.ts      # code, langages, sécurité
+bun outils/essai-interface.ts   # navigation, réglages, contrastes
+bun outils/essai-progres.ts     # tableau de bord, objectifs, compagnon
+bun outils/essai-widgets.ts     # cartes, dictée, ordre, page web, geste, oral
 ```
 
 </details>
