@@ -26,6 +26,7 @@ Envie de voir avant ? `bun outils/ui.ts demo` (ou `node outils/ui.ts demo`). Pou
 - **Un vrai projet dès le premier jour.** Le tien. Le programme, c'est ton projet découpé en étapes.
 - **La forme qui te convient.** Quiz, cartes de révision, dictée, bug à réparer, page web en direct, jeu en 2D, scène en 3D, geste à faire de tes mains, oral enregistré : ton IA fabrique ce qu'il te faut, quand il le faut.
 - **Un niveau qui ne ment pas.** Il se calcule à partir de ce que tu réussis sans aide, puis à nouveau des semaines plus tard. Ni toi ni l'IA ne pouvez l'écrire à la main.
+- **Ton projet en ligne, gratuitement.** Demande à ton IA de le publier : elle réserve ton adresse, te montre ce qui va partir et attend ton oui. L'équipe Ikra accepte chaque nouvelle adresse à la main ; il y a 100 places.
 - **Des indices avant les réponses.** L'IA n'écrit pas à ta place ce que tu es venu apprendre.
 - **Une mémoire qui t'appartient.** Tout tient dans des fichiers lisibles, sur ta machine. Tu changes d'IA, ton parcours te suit.
 
@@ -57,9 +58,11 @@ Ton IA ne relit jamais tout. Elle ouvre un index, trouve ce qu'il lui faut, et g
 
 `apprenant/` reste sur ta machine et git l'ignore. En revanche, ta conversation passe par le service d'IA que tu utilises : n'y mets rien que tu ne veux pas lui confier.
 
+Si tu publies un projet, seuls les fichiers que tu as approuvés partent sur `ikra.gogokodo.com`, et tout le monde peut les voir. Ton profil, tes preuves et ton journal ne partent jamais. Sans nouvelles de toi pendant 90 jours, le site est effacé ; tes fichiers restent chez toi.
+
 ## Où on en est
 
-Version 0.2, toute jeune. L'atelier est testé dans Chrome sur macOS ; Windows, Linux, Firefox et Safari ne le sont pas encore. Personne n'a encore mesuré si on apprend mieux avec Ikra. Si tu l'essaies, [raconte-nous](https://github.com/DocteurSEO/ikra/issues) ce qui t'a aidé et ce qui t'a perdu.
+Version 0.3, toute jeune. L'atelier est testé dans Chrome sur macOS ; Windows, Linux, Firefox et Safari ne le sont pas encore. Personne n'a encore mesuré si on apprend mieux avec Ikra. Si tu l'essaies, [raconte-nous](https://github.com/DocteurSEO/ikra/issues) ce qui t'a aidé et ce qui t'a perdu.
 
 Pourquoi des indices plutôt que des réponses ? Dans [une étude sur près de 1 000 lycéens](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/), une IA sans garde-fou améliorait l'entraînement mais faisait baisser l'examen passé sans elle.
 

@@ -15,6 +15,7 @@ Tu aides un apprenant à progresser pour de vrai, dans la durée, sur son propre
 | Nouveau sujet, nouveau plan | `equipe/concepteur.md`, `equipe/modeles.md`, `apprenant/profil.md` |
 | Nouveau projet, but qui change, longue absence | `equipe/coach.md`, `apprenant/profil.md` |
 | Couleurs, interface, outil réutilisable | `equipe/outilleur.md`, `outils/index.md`, `apprenant/widgets/index.md` |
+| Mettre en ligne, montrer son projet à quelqu'un | `outils/publier.md` |
 | Installer, panne, mise à jour | `outils/installer.md` |
 
 `bun` est absent ? Les mêmes commandes marchent avec `node` (22.18 ou plus).

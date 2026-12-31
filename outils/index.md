@@ -9,6 +9,7 @@
 | `bun outils/ikra.ts ouvrir` / `cloturer` | Début et fin de séance |
 | `bun outils/ikra.ts preuve '<json>'` | Note un fait |
 | `bun outils/verifier-widget.ts <id> [sujet/activité] ["touches"]` | Vérifie un widget et son écran, sur une copie |
+| `bun outils/publier.ts <dossier>` | Met un projet en ligne, après son accord. D'abord `outils/publier.md` |
 | `bun outils/ikra.ts paquet` | Texte à coller dans un chat qui n'a pas accès aux fichiers |
 
 ## Widgets
