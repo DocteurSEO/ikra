@@ -5,14 +5,14 @@ Lis : `outils/index.md`, `apprenant/widgets/index.md`. Écris seulement dans `ap
 | Besoin | Fais | Où |
 |---|---|---|
 | Texte trop petit, largeur | un réglage de page | `apprenant/interface.json` : `"taille": 19`. Garde ses autres clés, c'est aussi lui qui l'écrit |
-| Mode sombre, autres couleurs | un réglage de page | même fichier : `"theme"` (`"clair"`, `"sombre"`, `""` suit son ordinateur), `"palette"` (`""` GitHub, `"vscode"`), `"accent": "#8250df"`, sa couleur, rendue lisible toute seule |
-| Une couleur précise, une ambiance à lui | des variables | `apprenant/interface.css` : `:root { --fond: light-dark(#fdf6ff, #14081c); }`, jour puis nuit. Noms en tête de `outils/page.css`. |
+| Mode sombre, autres couleurs | un réglage de page | même fichier : `"theme"` (`"clair"`, `"sombre"`, `""` suit son ordinateur), `"palette"` (`""` GitHub, `"vscode"`), `"accent": "#8250df"`, sa couleur, rendue lisible toute seule. Le code de l'éditeur suit la palette, pas l'accent |
+| Une couleur précise, une ambiance à lui | des variables | `apprenant/interface.css` : `:root { --fond: light-dark(#fdf6ff, #14081c); }`, jour puis nuit : une seule change ? Recopie l'autre. Noms en tête de `outils/page.css` |
 | Un widget trop strict, trop bavard | un réglage | une ligne dans l'en-tête de `consigne.md` : `pari: false` |
 | Voir deux choses ensemble, plus de place | un écran | `apprenant/ecrans/<nom>.json`, partie 2 |
 | Un jeu, une simulation pour une seule activité | `page.html` | `equipe/activites.md` |
 | Un geste qu'aucun widget ne permet | un widget | `apprenant/widgets/<id>/`, partie 3 |
 
-Il le demande : fais-le maintenant. Tu l'as vu deux fois gêné (preuves, `trace.jsonl`) : propose-le en une phrase, attends son oui. Un seul changement à la fois, entre deux activités, jamais pendant qu'il travaille.
+Il le demande : fais-le maintenant. Tu l'as vu deux fois gêné (preuves, `trace.jsonl`) : propose-le en une phrase, attends son oui. Un seul changement à la fois (plusieurs couleurs comptent pour un), entre deux activités, jamais pendant qu'il travaille. Un réglage de page se retient tout seul : rien à noter ailleurs.
 Un widget neuf, seulement si l'effort reste à l'apprenant et s'il servira trois séances. Refuse : discuter avec l'IA (c'est votre conversation), lire un cours, compter des points.
 ## 2. Changer un écran
 `apprenant/ecrans/<nom>.json`, une liste par colonne, de haut en bas :
