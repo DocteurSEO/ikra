@@ -5,7 +5,6 @@ import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
 
 const OUTILS = import.meta.dirname, R = process.env.IKRA ?? join(OUTILS, ".."), A = join(R, "apprenant"), [id = "", activite, touches = ""] = process.argv.slice(2);
 const fautes: string[] = [], conseils: string[] = [], txt = (p: string) => readFileSync(p, "utf8"), liste = (d: string) => (existsSync(d) ? readdirSync(d).filter((f) => !f.startsWith(".")).sort() : []);
@@ -35,11 +34,10 @@ if (m) {
 // ---------- 2. Le module ----------
 const fj = join(ou, "widget.js"), code = existsSync(fj) ? txt(fj) : (fautes.push("widget.js est absent."), "");
 if (code) {
-  try { if (typeof (await import(pathToFileURL(fj).href)).default !== "function") fautes.push("widget.js doit contenir : export default (el, ctx) => { … }"); }
-  catch (e: any) { // Bun donne la ligne ; Node ne la donne que dans « --check »
-    const ligne = e.position?.line ?? String(spawnSync(process.execPath, ["--input-type=module", "--check"], { input: code, encoding: "utf8" }).stderr).match(/stdin\]:(\d+)/)?.[1];
-    fautes.push(`widget.js ne se charge pas : ${e.message}${ligne ? ` (ligne ${ligne})` : ""}${/is not defined/.test(e.message) ? ". Mets ce code dans la fonction, pas au-dessus." : ""}`);
-  }
+  // Lu, jamais lancé : ici il aurait tous les droits de l'apprenant. Il ne tourne que dans le navigateur, enfermé (partie 5).
+  const lu = spawnSync(process.execPath, process.versions.bun ? ["build", "--no-bundle", "--no-macros", fj] : ["--input-type=module", "--check"], { input: code, encoding: "utf8" }), ligne = lu.stderr.match(/(?:stdin\]|widget\.js):(\d+)/)?.[1];
+  if (lu.status) fautes.push(`widget.js ne se charge pas : ${lu.stderr.match(/error: (.+)/i)?.[1] ?? "code illisible"}${ligne ? ` (ligne ${ligne})` : ""}`);
+  else if (!/\bexport\s+default\b|\bas\s+default\b/.test(code)) fautes.push("widget.js doit contenir : export default (el, ctx) => { … }");
   const page = txt(join(OUTILS, "page.js")), vus = [...txt(join(OUTILS, "ui.ts")).matchAll(/\bde\("(\w+)"\)/g)].map((x) => x[1]), evs = [...new Set([...code.matchAll(/ctx\.noter\(\s*["'`](\w+)/g)].map((x) => x[1]))], lignes = code.trim().split("\n").length;
   for (const x of new Set([...code.matchAll(/\bctx\.(\w+)(?!\w|\?\.)/g)].map((x) => x[1]))) if (!new RegExp(`\\b${x} *[(:,]`).test(page)) fautes.push(`widget.js : ctx.${x} n'existe pas. Vois la liste dans equipe/outilleur.md.`);
   for (const x of new Set([...code.matchAll(/\bctx\.params\.(\w+)/g)].map((x) => x[1]))) if (m && !params.includes(x)) fautes.push(`widget.js lit ctx.params.${x}, absent de « params » dans widget.json : il vaudra toujours undefined.`);

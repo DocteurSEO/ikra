@@ -36,7 +36,10 @@ function contexte(w, menage, activite) {
       clearTimeout(c.minuteur); c.minuteur = setTimeout(() => enregistrer(f), 300);
     },
     noter: (ev, d = {}) => post("/noter", JSON.stringify({ activite, widget: w.widget, ev, ...d })).catch((e) => alerter("Trace non enregistrée : " + e.message)),
-    async md(el, texte) { const m = await marked; m ? (el.innerHTML = m.marked.parse(texte)) : Object.assign(el, { textContent: texte }).style.setProperty("white-space", "pre-line"); },
+    async md(el, texte) { // du texte mis en forme : ni cadre, ni balise qui emmène la page ailleurs
+      const m = await marked; if (!m) return Object.assign(el, { textContent: texte }).style.setProperty("white-space", "pre-line");
+      const t = document.createElement("template"); t.innerHTML = m.marked.parse(texte); t.content.querySelectorAll("iframe,meta,base,link,script,object,embed").forEach((x) => x.remove()); el.replaceChildren(t.content);
+    },
     activites: () => fetch("/activites").then((r) => r.json()),
     progres: () => fetch("/progres").then((r) => r.json()),
     ouvrir, feter,

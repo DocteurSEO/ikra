@@ -1,5 +1,6 @@
-let clavier, stop, lancer;
-const dire = (m) => postMessage(m), sortie = (texte) => dire({ type: "sortie", texte });
+let clavier, stop, lancer, reste = 0;
+const dire = (m) => postMessage(m);
+const sortie = (texte) => { if (reste > 0) { dire({ type: "sortie", texte: texte.slice(0, reste) }); reste -= texte.length + 1; } }; // au-delà, la page n'affiche plus rien : une boucle qui écrit sans fin la figerait, bouton « Arrêter » compris
 function ligne() { // bloque l'ouvrier, pas la page
   const i = new Int32Array(clavier, 0, 1); dire({ type: "attend" }); Atomics.wait(i, 0, 0);
   return new Uint8Array(clavier, 4, Atomics.exchange(i, 0, 0)).slice();
@@ -49,6 +50,6 @@ let suite = Promise.resolve();
 onmessage = ({ data: m }) => (suite = suite.then(async () => {
   try {
     if (m.type === "init") { ({ clavier, stop } = m); const f = await moteurs[m.langage](); lancer = f; dire({ type: "charge" }); }
-    else if (lancer) { await lancer(m.code); dire({ type: "fin" }); }
+    else if (lancer) { reste = 1e5; await lancer(m.code); dire({ type: "fin" }); }
   } catch (e) { dire({ type: "erreur", texte: String(e.message).trim() }); if (!lancer) setTimeout(() => { throw e; }); }
 }));

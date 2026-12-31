@@ -17,6 +17,8 @@ const FICHIERS_MAX = 500, TAILLE_MAX = 25e6;
 const SECRETS = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:sk-(?:ant-|proj-)?[\w-]{20,}|[sr]k_live_\w{16,}|gh[pousr]_\w{30,}|github_pat_\w{30,}|glpat-[\w-]{20}|hf_[A-Za-z]{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{10,}|ikra_[\w-]{43}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]{10,})|(?:api[_-]?key|secret|token|password|mot[_-]?de[_-]?passe)["']?\s*[:=]\s*["'][^"'\s]{16,}["']/i;
 const COURRIEL = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
 const AILLEURS = /<(?:script|link|img|iframe|audio|video|source)\b[^>]*\b(?:src|href)=["']?(?:https?:)?\/\/|url\(["']?(?:https?:)?\/\/|@import\s+["'](?:https?:)?\/\/|\bfetch\(["'`]https?:/i; // la cage du service le bloquera
+const LIEU = ["GPSLatitude", Buffer.from("88250004", "hex"), Buffer.from("25880400", "hex")]; // la balise GPS d'une photo, écrite dans un sens ou dans l'autre
+const empreinte = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 
 class Arret extends Error {}
 const stop = (m: string): never => { throw new Arret(m); };
@@ -85,7 +87,8 @@ function inventaire(d: string, activite: boolean) {
           else if (COURRIEL.test(l)) alertes.push(`${local}:${i + 1} : adresse e-mail`);
           if (AILLEURS.test(l)) alertes.push(`${local}:${i + 1} : vient d'un autre site, ne marchera pas en ligne`);
         });
-        envois.push({ chemin, source, sha: createHash("sha256").update(contenu).digest("hex"), taille: contenu.length });
+        else if (/exif/i.test(contenu.toString("latin1")) && LIEU.some((l) => contenu.includes(l))) alertes.push(`${local} : cette photo dit où elle a été prise. Enlève la position, ou refais-en une copie d'écran`);
+        envois.push({ chemin, source, sha: empreinte(contenu), taille: contenu.length });
       }
     }
   })("");
@@ -120,7 +123,10 @@ async function publier(arg: string, nom: string | undefined, oui: string | undef
 
   const { id, manquants } = await appel(f, "POST", "publier", { projet, fichiers: envois.map((e) => [e.chemin, e.sha, e.taille]) });
   const reste = envois.filter((e, i) => manquants.includes(e.sha) && envois.findIndex((x) => x.sha === e.sha) === i);
-  await Promise.all(Array.from({ length: 6 }, async () => { for (let e; (e = reste.pop()); ) await appel(f, "PUT", `fichier/${e.sha}`, readFileSync(e.source)); }));
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let e; (e = reste.pop()); ) {
+    const contenu = readFileSync(e.source); if (empreinte(contenu) !== e.sha) stop(`${e.chemin} a changé depuis l'accord : rien de nouveau n'est envoyé. Relance sans --oui et montre la nouvelle liste.`);
+    await appel(f, "PUT", `fichier/${e.sha}`, contenu);
+  } }));
   const fin = await appel(f, "POST", "finir", { id });
   if (fin.etat === "relecture") return console.log(`\nBien reçu. L'équipe Ikra regarde cette version avant de la mettre en ligne : c'est automatique, pas un reproche. Si une version était déjà en ligne, elle y reste.\nCe qui a été remarqué :\n  ${fin.motifs.join("\n  ")}\nPour savoir où ça en est : publier.ts etat. Le détail est facile à enlever ? Enlève-le et publie à nouveau, sans attendre.`);
   console.log(`\nEn ligne, dans la minute : ${url}`);

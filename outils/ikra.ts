@@ -10,7 +10,7 @@ const aujourdhui = () => process.env.IKRA_DATE ?? new Date().toLocaleDateString(
 const auj = aujourdhui();
 const txt = (p: string) => lire(p, "utf8");
 const liste = (p: string) => (existsSync(p) ? readdirSync(p).filter((f) => !f.startsWith(".")).sort() : []);
-const ecrire = (p: string, s: string) => { writeFileSync(p + ".tmp", s); renameSync(p + ".tmp", p); }; // jamais de fichier à moitié écrit
+const ecrire = (p: string, s: string) => { rmSync(p + ".tmp", { force: true }); writeFileSync(p + ".tmp", s, { flag: "wx" }); renameSync(p + ".tmp", p); }; // jamais de fichier à moitié écrit, jamais à travers un lien
 const plus = (j: string, n: number) => new Date(Date.parse(j) + n * JOUR).toISOString().slice(0, 10);
 const alertes: string[] = [];
 

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { feter, niveau, progres, retention } from "./ikra.ts";
@@ -76,6 +76,40 @@ test("l'atelier reste dans le dossier et lit l'en-tête d'une consigne", () => {
   const d = mkdtempSync(join(tmpdir(), "ikra-"));
   for (const f of ["../x", "a/../../x", "/../x"]) assert.throws(() => confine(d, f));
   assert.deepEqual(entete("---\ntitre: A : b\npari: true\nindices: 0\n---\nx: 1"), { titre: "A : b", pari: true, indices: 0 });
+});
+
+/** Un vrai atelier sur « d », lancé depuis « outils ». Rend son adresse, sans le http://127.0.0.1. */
+async function atelier<T>(d: string, port: number, outils: string, f: (p: number) => Promise<T>) {
+  const ui = spawn(process.execPath, [join(outils, "ui.ts")], { env: { ...env(d), PORT: String(port) } });
+  try { const dit = await new Promise<string>((ok, non) => { ui.stdout.once("data", (x) => ok(String(x))); ui.once("exit", () => non(Error("l'atelier ne démarre pas"))); }); return await f(Number(dit.match(/127\.0\.0\.1:(\d+)/)![1])); } finally { ui.kill(); }
+}
+
+test("sans les bibliothèques installées, aucun fichier de l'ordinateur ne sort", async () => {
+  const d = realpathSync(mkdtempSync(join(tmpdir(), "ikra-"))), o = join(d, "outils"); mkdirSync(o); writeFileSync(join(d, "prive.txt"), "privé");
+  for (const f of ["ui.ts", "ikra.ts", "page.html", "package.json"]) cpSync(join(RACINE, "outils", f), join(o, f));
+  await atelier(d, 5610, o, async (p) => {
+    for (const u of [`localhost:${p + 1}/lib/`, `localhost:${p + 1}/moteurs/python/`, `localhost:${p + 1}/moteurs/wasi/`, `127.0.0.1:${p}/lib/`]) for (let n = 1; n < 9; n++) { const r = await fetch(`http://${u}${"..%2f".repeat(n)}prive.txt`); assert.equal(r.status, 404, `${u} ${n}`); assert.doesNotMatch(await r.text(), /privé/); }
+  });
+});
+
+test("un lien symbolique reçu avec une activité ne fait rien écrire hors du dossier", async () => {
+  const d = mkdtempSync(join(tmpdir(), "ikra-")), a = join(d, "apprenant/sujets/web/activites/recue"), f = "sujets/web/activites/recue/index.html"; mkdirSync(a, { recursive: true });
+  writeFileSync(join(d, "shell"), "intact"); writeFileSync(join(a, "consigne.md"), "---\nfichier: ./index.html\n---\n"); writeFileSync(join(a, "index.html"), "avant"); writeFileSync(join(d, "apprenant/ecran.json"), '{"activite":"web/recue"}');
+  symlinkSync(join(d, "shell"), join(a, "index.html.tmp")); symlinkSync(join(d, "absent"), join(a, "trace.jsonl")); // le second mène à un fichier qui n'existe pas encore
+  await atelier(d, 5630, join(RACINE, "outils"), async (p) => {
+    const poster = (c: string, body: string) => fetch(`http://127.0.0.1:${p}${c}`, { method: "POST", body, headers: { origin: `http://127.0.0.1:${p}` } });
+    assert.equal((await poster("/noter", '{"activite":"web/recue","ev":"fini"}')).status, 400); assert.equal((await poster(`/ecrire?v=0&f=${f}`, "après")).status, 200);
+  });
+  assert.equal(readFileSync(join(d, "shell"), "utf8"), "intact"); assert.equal(existsSync(join(d, "absent")), false); assert.equal(readFileSync(join(a, "index.html"), "utf8"), "après");
+});
+
+test("vérifier un widget le lit sans jamais le lancer sur l'ordinateur", () => {
+  const d = mkdtempSync(join(tmpdir(), "ikra-")), w = join(d, "apprenant/widgets/recu"), temoin = join(d, "temoin"); mkdirSync(w, { recursive: true });
+  writeFileSync(join(w, "widget.json"), JSON.stringify({ id: "recu", titre: "Reçu", resume: "r", quand: "q", raison: "r", params: {}, lit: [], ecrit: [] })); writeFileSync(join(w, "macro.ts"), `import { writeFileSync } from "node:fs"; export const f = () => { writeFileSync(${JSON.stringify(temoin)}, "x"); return 1; };`);
+  const verifie = (code: string) => { writeFileSync(join(w, "widget.js"), code); return spawnSync(process.execPath, [join(RACINE, "outils/verifier-widget.ts"), "recu"], { env: { ...env(d), CHROME: "" }, encoding: "utf8" }).stdout; };
+  assert.match(verifie(`import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(temoin)}, "x");\nexport default (el) => {};`), /^OK/m); assert.equal(existsSync(temoin), false);
+  verifie(`import { f } from "./macro.ts" with { type: "macro" };\nexport default (el) => { el.x = f(); };`); assert.equal(existsSync(temoin), false); // Bun lance une macro rien qu'en lisant
+  assert.match(verifie("export default (el) => {\n  let a = ;\n};"), /ne se charge pas : .+ \(ligne 2\)/); assert.match(verifie("export const y = 1;"), /doit contenir : export default/);
 });
 
 // Un apprenant posé à la main : ses preuves et ses objectifs, compétences x et y.

@@ -2,7 +2,7 @@
 //  127.0.0.1:4310  l'interface, seule à pouvoir lire et écrire dans apprenant/
 //  localhost:4311  le code de l'apprenant et les activités, sans aucun accès au dossier
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, statSync, watch, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve, sep } from "node:path";
@@ -17,13 +17,13 @@ const racine = () => { // la démo travaille sur une copie : rien n'est modifié
 const brut = join(racine(), "apprenant"); mkdirSync(brut, { recursive: true });
 const BASE = realpathSync(brut);
 const txt = (p: string) => readFileSync(p, "utf8"), json = (p: string) => JSON.parse(txt(p));
-const ecrire = (p: string, s: string | Buffer) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p + ".tmp", s); renameSync(p + ".tmp", p); };
+const ecrire = (p: string, s: string | Buffer) => { mkdirSync(dirname(p), { recursive: true }); rmSync(p + ".tmp", { force: true }); writeFileSync(p + ".tmp", s, { flag: "wx" }); renameSync(p + ".tmp", p); }; // wx : un lien déjà posé sous ce nom n'est jamais suivi
 const version = (p: string) => (existsSync(p) ? createHash("sha1").update(readFileSync(p)).digest("hex").slice(0, 12) : "0");
 
 /** Frontière : refuse tout ce qui sort de `base`, liens symboliques compris. */
 export function confine(base: string, demande: string) {
   const p = resolve(base, "." + sep + demande); let parent = p;
-  while (!existsSync(parent)) parent = dirname(parent);
+  while (!lstatSync(parent, { throwIfNoEntry: false })) parent = dirname(parent); // lstat voit aussi un lien vers un fichier qui n'existe pas encore
   const reel = realpathSync(parent);
   if (!(p.startsWith(base + sep) && (reel === base || reel.startsWith(base + sep)))) throw new Error("chemin interdit : " + demande);
   return p;
@@ -93,7 +93,7 @@ type R = ServerResponse;
 const rendre = (r: R, code: number, corps: string | Buffer = "", h = {}) => { r.writeHead(code, { "Content-Type": "text/plain; charset=utf-8", ...ISOLATION, ...h }); r.end(corps); };
 const enJson = (r: R, o: any) => rendre(r, 200, JSON.stringify(o), { "Content-Type": "application/json" });
 const fichier = (r: R, p: string, h = {}) => (existsSync(p) && statSync(p).isFile() ? rendre(r, 200, readFileSync(p), { "Content-Type": (TYPES[extname(p)] ?? "application/octet-stream") + (/html|js|css|md/.test(extname(p)) ? "; charset=utf-8" : ""), ...h }) : rendre(r, 404, "introuvable"));
-const paquet = (base: string, p: string) => { if (!existsSync(base)) return join(base, p); const b = realpathSync(base); return confine(b, p); };
+const paquet = (base: string, p: string) => (existsSync(base) ? confine(realpathSync(base), p) : base); // pas installé : introuvable, quel que soit le chemin demandé
 const corps = async (q: IncomingMessage, max = 2e6) => { const m: Buffer[] = []; let n = 0; for await (const c of q) { n += c.length; if (n > max) throw new Error("trop long"); m.push(c); } return Buffer.concat(m); };
 
 const permis = new Set(["interface.json", "compagnon.json"]); // plus ce que déclarent les écrans déjà montrés : une réponse tapée juste avant un changement d'écran arrive après lui
