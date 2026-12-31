@@ -1,20 +1,20 @@
-// bun test, ou node --test outils/ilearn.test.ts
+// bun test, ou node --test outils/ikra.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { niveau, retention } from "./ilearn.ts";
+import { niveau, retention } from "./ikra.ts";
 import { confine, entete } from "./ui.ts";
 
-const RACINE = join(import.meta.dirname, ".."), SCRIPT = join(RACINE, "outils/ilearn.ts");
+const RACINE = join(import.meta.dirname, ".."), SCRIPT = join(RACINE, "outils/ikra.ts");
 const p = (j: string, res = "ok", aide = 0, o = {}) => ({ t: j + "T19:00", res, aide, juge: "ia", ctx: "controle", geste: "faire", comp: ["x"], ...o }) as any;
-const env = (d: string) => ({ ...process.env, ILEARN: d, ILEARN_DATE: "2026-12-31" });
+const env = (d: string) => ({ ...process.env, IKRA: d, IKRA_DATE: "2026-12-31" });
 const lance = (d: string, ...a: string[]) => spawnSync(process.execPath, [SCRIPT, ...a], { env: env(d), encoding: "utf8" });
 const PREUVE = { act: "261231-essai", comp: ["js.async"], ctx: "controle", geste: "faire", res: "ok", aide: 0, juge: "tests", obs: "y" };
 function dossier() {
-  const d = mkdtempSync(join(tmpdir(), "ilearn-")); cpSync(join(RACINE, "AGENTS.md"), join(d, "AGENTS.md"));
+  const d = mkdtempSync(join(tmpdir(), "ikra-")); cpSync(join(RACINE, "AGENTS.md"), join(d, "AGENTS.md"));
   assert.match(lance(d, "ouvrir").stdout, /Premier lancement/);
   assert.match(lance(d, "nouveau", "javascript").stdout, /competences\.json/);
   const s = join(d, "apprenant/sujets/javascript");
@@ -73,7 +73,7 @@ test("une preuve ou un sujet invalide est refusé", () => {
 });
 
 test("l'atelier reste dans le dossier et lit l'en-tête d'une consigne", () => {
-  const d = mkdtempSync(join(tmpdir(), "ilearn-"));
+  const d = mkdtempSync(join(tmpdir(), "ikra-"));
   for (const f of ["../x", "a/../../x", "/../x"]) assert.throws(() => confine(d, f));
   assert.deepEqual(entete("---\ntitre: A : b\npari: true\nindices: 0\n---\nx: 1"), { titre: "A : b", pari: true, indices: 0 });
 });

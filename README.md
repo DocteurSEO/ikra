@@ -1,14 +1,16 @@
-# ilearn
+# Ikra
 
 **La nouvelle façon d'apprendre : avec ton IA, sur ton propre projet.**
 
-Les vidéos de dix heures et les cours qu'on ne finit jamais, on connaît. ilearn est un simple dossier. Tu l'ouvres avec ton IA, et elle devient ton coach, ton prof et ton atelier. Peu importe ce que tu veux apprendre, elle s'adapte à toi.
+*Ikra* (اقرأ) veut dire « lis » en arabe : le premier pas pour apprendre et comprendre.
+
+Les vidéos de dix heures et les cours qu'on ne finit jamais, on connaît. Ikra est un simple dossier. Tu l'ouvres avec ton IA, et elle devient ton coach, ton prof et ton atelier. Peu importe ce que tu veux apprendre, elle s'adapte à toi.
 
 ![L'atelier : une consigne, un éditeur de code et son exécution](docs/pratiquer.png)
 
 ## Commencer
 
-1. Récupère le dossier : `git clone https://github.com/DocteurSEO/ilearn.git`, ou le bouton **Code → Download ZIP**.
+1. Récupère le dossier : `git clone https://github.com/DocteurSEO/ikra.git ilearn`, ou le bouton **Code → Download ZIP**.
 2. Ouvre-le avec ton agent IA : Claude Code, Codex, Gemini CLI, Cursor ou un autre.
 3. Écris : **bonjour**.
 
@@ -30,7 +32,7 @@ Envie de voir avant ? `bun outils/ui.ts demo` (ou `node outils/ui.ts demo`). Pou
 
 ## Ce qu'il te faut
 
-- Un agent IA capable de lire des fichiers. C'est lui qui a un compte ou un abonnement ; ilearn n'ajoute **ni clé API, ni inscription, ni frais**.
+- Un agent IA capable de lire des fichiers. C'est lui qui a un compte ou un abonnement ; Ikra n'ajoute **ni clé API, ni inscription, ni frais**.
 - [Bun](https://bun.com) ou [Node](https://nodejs.org) 22.18 et plus, pour l'atelier. Sans eux, ton IA t'accompagne quand même, dans la conversation.
 
 Dans l'atelier, JavaScript, Python et C s'exécutent directement dans le navigateur. Pour les autres langages, ton IA t'aide à utiliser les vrais outils.
@@ -53,7 +55,7 @@ Ton IA ne relit jamais tout. Elle ouvre un index, trouve ce qu'il lui faut, et g
 
 ## Où on en est
 
-Version 0.1, toute jeune. L'atelier est testé dans Chrome sur macOS ; Windows, Linux, Firefox et Safari ne le sont pas encore. Personne n'a encore mesuré si on apprend mieux avec ilearn. Si tu l'essaies, [raconte-nous](https://github.com/DocteurSEO/ilearn/issues) ce qui t'a aidé et ce qui t'a perdu.
+Version 0.1, toute jeune. L'atelier est testé dans Chrome sur macOS ; Windows, Linux, Firefox et Safari ne le sont pas encore. Personne n'a encore mesuré si on apprend mieux avec Ikra. Si tu l'essaies, [raconte-nous](https://github.com/DocteurSEO/ikra/issues) ce qui t'a aidé et ce qui t'a perdu.
 
 Pourquoi des indices plutôt que des réponses ? Dans [une étude sur près de 1 000 lycéens](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/), une IA sans garde-fou améliorait l'entraînement mais faisait baisser l'examen passé sans elle.
 
@@ -61,8 +63,12 @@ Pourquoi des indices plutôt que des réponses ? Dans [une étude sur près de 1
 <summary>Tester le code</summary>
 
 ```
-bun test outils/ilearn.test.ts
+bun test outils/ikra.test.ts
 bun outils/essai-chrome.ts
 ```
 
 </details>
+
+## Licence
+
+[MIT](LICENSE). Sers-t'en, modifie-le, partage-le.

@@ -5,10 +5,10 @@
 | `bun outils/ui.ts` | Ouvre l'atelier et affiche son adresse. À lancer en arrière-plan |
 | `bun outils/ui.ts demo` | Ouvre la démonstration, sur une copie |
 | `bun outils/ui.ts attends` | Attend « fini » ou « je bloque », 100 s au plus |
-| `bun outils/ilearn.ts nouveau <sujet>` | Crée les fichiers de l'apprenant et du sujet, sans rien écraser |
-| `bun outils/ilearn.ts ouvrir` / `cloturer` | Début et fin de séance |
-| `bun outils/ilearn.ts preuve '<json>'` | Note un fait |
-| `bun outils/ilearn.ts paquet` | Texte à coller dans un chat qui n'a pas accès aux fichiers |
+| `bun outils/ikra.ts nouveau <sujet>` | Crée les fichiers de l'apprenant et du sujet, sans rien écraser |
+| `bun outils/ikra.ts ouvrir` / `cloturer` | Début et fin de séance |
+| `bun outils/ikra.ts preuve '<json>'` | Note un fait |
+| `bun outils/ikra.ts paquet` | Texte à coller dans un chat qui n'a pas accès aux fichiers |
 
 ## Widgets
 Réglages : `outils/widgets/<id>/widget.json`. Un widget de même nom dans `apprenant/widgets/` remplace celui-ci.

@@ -61,7 +61,7 @@ async function dessiner() {
   }
   if (moi !== tour) return;
   $("main").replaceChildren(...cols);
-  $("#titre").textContent = e.titre; document.title = e.titre ? `${e.titre} · ilearn` : "ilearn"; // en dernier : le titre ne ment jamais sur ce qui est affiché
+  $("#titre").textContent = e.titre; document.title = e.titre ? `${e.titre} · Ikra` : "Ikra"; // en dernier : le titre ne ment jamais sur ce qui est affiché
   for (const [k, m] of montes) if (!vus.has(k)) { m.api.demonter?.(); m.menage.forEach((f) => f()); montes.delete(k); }
 }
 addEventListener("keydown", (e) => {

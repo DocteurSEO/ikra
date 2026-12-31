@@ -1,1 +1,1 @@
-{ "name": "ilearn-python", "private": true, "dependencies": { "pyodide": "314.0.8" } }
+{ "name": "ikra-python", "private": true, "dependencies": { "pyodide": "314.0.8" } }

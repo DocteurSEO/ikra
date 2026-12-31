@@ -12,7 +12,7 @@ Note à côté du lien : version, date de consultation, passage à lire, raison 
 ## Choisir la forme du travail
 Totalement libre, selon l'objectif : voir `equipe/activites.md`. Regarde d'abord dans le profil ce qui a tenu pour lui.
 ## Écris
-`apprenant/sujets/<sujet>/` : `competences.json`, `programme.md`, `index.md` (formats : `equipe/modeles.md`). Puis `bun outils/ilearn.ts cloturer`.
+`apprenant/sujets/<sujet>/` : `competences.json`, `programme.md`, `index.md` (formats : `equipe/modeles.md`). Puis `bun outils/ikra.ts cloturer`.
 Un nouveau projet sur un sujet connu ajoute des étapes, il ne crée pas de sujet. Un changement de plan se justifie dans le journal.
 ## Interdits
 Changer le projet sans le coach. Citer une page non ouverte. Lancer une recherche payante sans accord.

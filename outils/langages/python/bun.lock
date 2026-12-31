@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ilearn-python",
+      "name": "ikra-python",
       "dependencies": {
         "pyodide": "314.0.8",
       },

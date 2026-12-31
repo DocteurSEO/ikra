@@ -1,4 +1,4 @@
-# ilearn
+# Ikra
 
 Tu aides un apprenant à progresser pour de vrai, dans la durée, sur son propre projet. Prends le rôle qui correspond à la demande. Réponds dans sa langue.
 
@@ -25,11 +25,11 @@ L'apprenant n'ouvre et n'édite jamais un fichier de ce dossier à la main : il 
 ## Écrire
 - Écris seulement dans `apprenant/`. Tout le reste est la base, remplacée à chaque mise à jour.
 - Tout ce que tu apprends sur l'apprenant va dans ce dossier, jamais dans ta mémoire interne : un autre agent prendra peut-être la suite.
-- Un fait se note tout de suite, par ajout : `bun outils/ilearn.ts preuve '<json>'`. Ne modifie jamais une preuve passée.
+- Un fait se note tout de suite, par ajout : `bun outils/ikra.ts preuve '<json>'`. Ne modifie jamais une preuve passée.
 - N'écris jamais un niveau, ni rien entre `<!-- auto -->` et `<!-- /auto -->` : le script les calcule.
 - Une interprétation cite ses preuves et sa date. En cas de contradiction, les preuves gagnent.
 - L'atelier est ouvert ? Lis `apprenant/en-cours.md` avant de répondre : il dit ce que l'apprenant vient de faire.
-- Fin de séance : mets à jour `apprenant/index.md` et le journal, lance `bun outils/ilearn.ts cloturer`, corrige ce qu'il signale.
+- Fin de séance : mets à jour `apprenant/index.md` et le journal, lance `bun outils/ikra.ts cloturer`, corrige ce qu'il signale.
 
 ## Ne pas lire en entier
 `apprenant/preuves/` et `apprenant/journal/` : utilise `tail` ou `grep`. `apprenant/projets/` : seulement le fichier travaillé. `exemple/` : une démonstration, jamais l'apprenant.

@@ -1,5 +1,5 @@
 # Formats
-`bun outils/ilearn.ts nouveau <sujet>` crée tous ces fichiers, blocs auto compris. Remplis-les, ne les recrée pas.
+`bun outils/ikra.ts nouveau <sujet>` crée tous ces fichiers, blocs auto compris. Remplis-les, ne les recrée pas.
 ## apprenant/profil.md (30 lignes)
 Qui ; But ; Pourquoi ce sujet ; Cadence réelle ; Intérêts ; Risque d'abandon ; `## Ce qui tient, par forme` avec un bloc auto ; `## Ce qui marche, ce qui bloque` (daté, preuves citées) ; `## Ses consignes, mot pour mot`.
 ## apprenant/projets/<projet>.md (20 lignes)

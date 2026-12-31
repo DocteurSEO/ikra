@@ -9,8 +9,8 @@ import { dirname, extname, join, resolve, sep } from "node:path";
 
 const OUTILS = import.meta.dirname, [cmd, arg] = process.argv.slice(2);
 const racine = () => { // la démo travaille sur une copie : rien n'est modifié
-  if (cmd !== "demo") return process.env.ILEARN ?? join(OUTILS, "..");
-  const d = mkdtempSync(join(tmpdir(), "ilearn-demo-")); cpSync(join(OUTILS, "../exemple"), d, { recursive: true }); return d;
+  if (cmd !== "demo") return process.env.IKRA ?? join(OUTILS, "..");
+  const d = mkdtempSync(join(tmpdir(), "ikra-demo-")); cpSync(join(OUTILS, "../exemple"), d, { recursive: true }); return d;
 };
 const brut = join(racine(), "apprenant"); mkdirSync(brut, { recursive: true });
 const BASE = realpathSync(brut);

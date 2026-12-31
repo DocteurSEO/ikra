@@ -1,12 +1,12 @@
-// ilearn : mémoire du dossier. Aucune dépendance. bun outils/ilearn.ts <nouveau|ouvrir|preuve|cloturer|paquet>, ou la même chose avec node
+// ikra : mémoire du dossier. Aucune dépendance. bun outils/ikra.ts <nouveau|ouvrir|preuve|cloturer|paquet>, ou la même chose avec node
 import { readFileSync as lire, writeFileSync, renameSync, appendFileSync, existsSync, readdirSync, mkdirSync, rmdirSync, rmSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
 
-const R = process.env.ILEARN ?? resolve(import.meta.dirname, "..");
+const R = process.env.IKRA ?? resolve(import.meta.dirname, "..");
 const A = join(R, "apprenant");
 const JOUR = 864e5;
-const auj = process.env.ILEARN_DATE ?? new Date().toLocaleDateString("sv"); // AAAA-MM-JJ, heure locale
+const auj = process.env.IKRA_DATE ?? new Date().toLocaleDateString("sv"); // AAAA-MM-JJ, heure locale
 const txt = (p: string) => lire(p, "utf8");
 const liste = (p: string) => (existsSync(p) ? readdirSync(p).sort() : []);
 const ecrire = (p: string, s: string) => { writeFileSync(p + ".tmp", s); renameSync(p + ".tmp", p); }; // jamais de fichier à moitié écrit

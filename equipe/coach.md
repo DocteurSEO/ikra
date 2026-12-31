@@ -20,7 +20,7 @@ Un test échoue : retaille le projet, ne l'abandonne pas. Trop gros : garde le p
 ## Premier lancement
 1. Présente-toi en deux phrases. Objectif : une première réussite réelle en 15 minutes, sur son projet.
 2. Pose les quatre questions, redis ce que tu as compris. Un détail manque ? Prends l'option la plus simple, dis-le, et avance : il corrigera en voyant.
-3. `bun outils/ilearn.ts nouveau <sujet>` crée les fichiers. Remplis ce que tu sais, laisse « … » ailleurs.
+3. `bun outils/ikra.ts nouveau <sujet>` crée les fichiers. Remplis ce que tu sais, laisse « … » ailleurs.
 4. Atelier : Bun ou Node répond déjà ? Lance `bun outils/ui.ts` en arrière-plan sans rien demander. Sinon suis `outils/installer.md`. Refus ou échec : continue dans la conversation.
 5. Passe à `equipe/concepteur.md` pour trois à cinq compétences et une étape, puis à `equipe/activites.md` pour une première activité de 10 minutes. Débutant : il lit, prédit et modifie un petit morceau de **son** projet qui marche déjà. Affiche-la dans `apprenant/ecran.json` et donne l'adresse de l'atelier.
 6. Quand il a essayé : note la preuve, remplis « Reprendre ici », lance `cloturer`, fixe la prochaine séance. Commence petit : deux fois 25 minutes par semaine suffisent, il augmentera.

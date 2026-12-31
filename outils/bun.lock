@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ilearn-atelier",
+      "name": "ikra-atelier",
       "dependencies": {
         "marked": "18.0.0",
         "monaco-editor": "0.58.0",

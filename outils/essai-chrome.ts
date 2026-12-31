@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 const CHROME = process.env.CHROME ?? ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(existsSync);
 if (!CHROME) { console.log("Chrome introuvable : essai sauté. Indique-le avec CHROME=/chemin."); process.exit(0); }
-const ici = import.meta.dirname, captures = process.argv[2], D = mkdtempSync(join(tmpdir(), "ilearn-essai-")), A = join(D, "apprenant"), PARTIE = process.env.PARTIE, joue = (p: string) => !PARTIE || PARTIE === p, PORT = PARTIE === "langages" ? 4760 : 4710, CDP = PORT + 5000, U = `http://127.0.0.1:${PORT}`;
+const ici = import.meta.dirname, captures = process.argv[2], D = mkdtempSync(join(tmpdir(), "ikra-essai-")), A = join(D, "apprenant"), PARTIE = process.env.PARTIE, joue = (p: string) => !PARTIE || PARTIE === p, PORT = PARTIE === "langages" ? 4760 : 4710, CDP = PORT + 5000, U = `http://127.0.0.1:${PORT}`;
 cpSync(join(ici, "../exemple"), D, { recursive: true });
 const act = (id: string, tete: string, fichiers: Record<string, string>) => { const d = join(A, "sujets/essai/activites", id); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "consigne.md"), `---\n${tete}\n---\nEssai <img src=x onerror="window.pirate=1">\n`); for (const [f, t] of Object.entries(fichiers)) writeFileSync(join(d, f), t); };
 act("261231-py", "titre: Python\nfichier: ./a.py\ntests: ./tests.py", { "a.py": "nom = input('Nom ? ')\nprint('Bonjour', nom)", "tests.py": "assert nom == 'Ada'" });
@@ -18,7 +18,7 @@ act("261231-pirate", "titre: Pirate\necran: jeu", { "page.html": `<script>(async
 await t("dossier",()=>fetch("${U}/lire?f=index.md"));await t("internet",()=>fetch("https://example.com",{mode:"no-cors"}));await t("parent",()=>parent.document.title);await t("stockage",()=>localStorage.x);
 parent.postMessage({type:"fini",donnees:r},"*")})()</script>` });
 
-const enfants = [spawn(process.execPath, [join(ici, "ui.ts")], { env: { ...process.env, ILEARN: D, PORT: String(PORT) }, stdio: "inherit" }), spawn(CHROME, ["--headless=new", "--use-mock-keychain", `--remote-debugging-port=${CDP}`, `--user-data-dir=${join(D, "chrome")}`, "--no-first-run", "--window-size=1360,860", "--hide-scrollbars", "about:blank"], { stdio: "ignore" })];
+const enfants = [spawn(process.execPath, [join(ici, "ui.ts")], { env: { ...process.env, IKRA: D, PORT: String(PORT) }, stdio: "inherit" }), spawn(CHROME, ["--headless=new", "--use-mock-keychain", `--remote-debugging-port=${CDP}`, `--user-data-dir=${join(D, "chrome")}`, "--no-first-run", "--window-size=1360,860", "--hide-scrollbars", "about:blank"], { stdio: "ignore" })];
 const dodo = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const jusqua = async (nom: string, f: () => any, ms = 12000) => { const t = Date.now(); let der: any; for (;;) { try { const v = await f(); if (v) return v; } catch (e) { der = e; } if (Date.now() - t > ms) throw Error(`délai : ${nom}${der ? " / " + der.message : ""}`); await dodo(25); } };
 const ok = (t: string) => console.log("ok  " + t);
@@ -55,7 +55,7 @@ try {
   await jusqua("fichier enregistré", () => readFileSync(f, "utf8").includes("Number(a.prix)")); await bouton("Vérifier"); await jusqua("tests réussis", () => encours().includes("Tests : réussis")); ok("code réparé, écrit sur disque, tests réussis");
   writeFileSync(f, "// écrit par l'IA\n"); await jusqua("éditeur à jour", () => js(`monaco.editor.getEditors()[0].getValue().startsWith("// écrit")`)); ok("un fichier modifié par l'IA apparaît dans l'éditeur");
   await bouton("Un indice"); await jusqua("indice", () => encours().includes("Indices ouverts : 1"));
-  const at = spawn(process.execPath, [join(ici, "ui.ts"), "attends", "10"], { env: { ...process.env, ILEARN: D } }); let vu = ""; at.stdout.on("data", (x) => (vu += x)); await dodo(1200); await bouton("Je bloque"); await new Promise((r) => at.on("exit", r)); assert.match(vu, /Signal : bloque/); ok("l'IA en attente reçoit « je bloque »");
+  const at = spawn(process.execPath, [join(ici, "ui.ts"), "attends", "10"], { env: { ...process.env, IKRA: D } }); let vu = ""; at.stdout.on("data", (x) => (vu += x)); await dodo(1200); await bouton("Je bloque"); await new Promise((r) => at.on("exit", r)); assert.match(vu, /Signal : bloque/); ok("l'IA en attente reçoit « je bloque »");
 
   await ouvrir("algo/261229-quiz-boucles", "Trois questions sur les boucles"); await jusqua("questions", () => js("document.querySelectorAll('fieldset').length===3"));
   await js("document.querySelectorAll('fieldset')[0].querySelectorAll('input')[2].click()"); await js("document.querySelectorAll('fieldset')[0].querySelector('button').click()");
