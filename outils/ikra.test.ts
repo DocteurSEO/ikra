@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { feter, niveau, progres, retention } from "./ikra.ts";
@@ -94,6 +94,15 @@ test("l'accueil tient debout quand il n'y a rien, ou n'importe quoi", () => {
   const a = eleve([null, {}, { t: "hier", comp: ["x"] }, { t: "2026-12-01T10:00" }], "{oups"); mkdirSync(join(a, "sujets/casse")); mkdirSync(join(a, "sujets/vide")); writeFileSync(join(a, "sujets/.DS_Store"), "");
   for (const [f, t] of [["sujets/casse/competences.json", "[null]"], ["compagnon.json", "null"], ["fetes.json", "7"], ["index.md", ""]]) writeFileSync(join(a, f), t);
   const c = progres(a); assert.equal(c.erreurs.length, 2); assert.equal(c.compagnon.nom, ""); assert.equal(c.objectif, null);
+});
+
+test("un fichier effacé donne une phrase utile, et « nouveau » le répare", () => {
+  const plein = dossier(), a = join(plein, "apprenant"), fichiers = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? fichiers(join(d, e.name)).map((f) => join(e.name, f)) : [e.name]));
+  for (const f of fichiers(a).filter((f) => f !== "index.md")) {
+    const d = mkdtempSync(join(tmpdir(), "ikra-")); cpSync(plein, d, { recursive: true }); rmSync(join(d, "apprenant", f));
+    for (const c of ["ouvrir", "cloturer"]) { const r = lance(d, c); assert.equal(r.stderr, "", `${c} sans ${f}`); assert.ok(r.stdout.length > 1); }
+    lance(d, "nouveau", "javascript"); assert.equal(lance(d, "ouvrir").status, 0, f);
+  }
 });
 
 test("un objectif est accompli quand toutes ses conditions sont prouvées, pas avant", () => {

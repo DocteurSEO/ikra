@@ -74,7 +74,7 @@ const D = mkdtempSync(join(tmpdir(), "ikra-verif-")), DA = join(D, "apprenant"),
 const copier = (f: string) => { if (existsSync(join(A, f)) && !existsSync(join(DA, f))) { mkdirSync(dirname(join(DA, f)), { recursive: true }); cpSync(join(A, f), join(DA, f), { recursive: true }); } };
 const enfants: ReturnType<typeof spawn>[] = [];
 if (!fautes.length) try {
-  mkdirSync(DA); ["widgets", "ecrans", "interface.css"].forEach(copier);
+  mkdirSync(DA); ["widgets", "ecrans", "interface.css", "interface.json"].forEach(copier);
   const act = activite || "essai/essai", dossier = `sujets/${act.split("/")[0]}/activites/${act.split("/")[1]}`, montrer = (o: any) => writeFileSync(join(DA, "ecran.json"), JSON.stringify(o));
   if (activite && !existsSync(join(A, dossier, "consigne.md"))) throw Error(`activité « ${activite} » introuvable : il faut ${dossier}/consigne.md`);
   if (activite) { copier(dossier); rmSync(join(DA, dossier, "trace.jsonl"), { force: true }); } else { mkdirSync(join(DA, dossier), { recursive: true }); writeFileSync(join(DA, dossier, "consigne.md"), "---\ntitre: Essai\n---\nEssai.\n"); }

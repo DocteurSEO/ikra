@@ -71,6 +71,7 @@ export function retention(ps: Preuve[], forme: (act: string) => string) {
 }
 
 function auto(p: string, contenu: string) {
+  if (!existsSync(p)) return void alertes.push(`${p.slice(R.length + 1)} absent : « nouveau <sujet> » recrée ce qui manque, sans rien écraser`);
   const s = txt(p), re = /<!-- auto -->[\s\S]*?<!-- \/auto -->/;
   if (!re.test(s)) return void alertes.push(`${p.slice(R.length + 1)} : bloc auto absent`);
   const neuf = s.replace(re, () => `<!-- auto -->\n${contenu.trim()}\n<!-- /auto -->`);
@@ -269,15 +270,18 @@ function nouveau(sujet: string) { // crée ce qui manque, n'écrase jamais rien
 }
 
 const verrouSeance = join(A, ".seance.json");
-const sujetActif = () => txt(join(A, "index.md")).match(/^sujet_actif: (.+)$/m)![1].trim();
+const sujetActif = () => entete(txt(join(A, "index.md")), "sujet_actif");
 const contexte = () => ["apprenant/index.md", `apprenant/sujets/${sujetActif()}/index.md`];
 const montrer = (fs: string[]) => fs.map((f) => `<!-- ${f} -->\n${txt(join(R, f)).trim()}`).join("\n\n");
+// Un fichier effacé ou renommé doit donner une phrase utile, pas un plantage.
+const manquants = () => ["index.md", "profil.md", ...[...new Set([sujetActif() || "<sujet_actif, ligne absente de index.md>", ...liste(join(A, "sujets"))])].flatMap((s) => ["index.md", "competences.json"].map((f) => `sujets/${s}/${f}`))].filter((f) => !existsSync(join(A, f)));
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   const [cmd, arg] = process.argv.slice(2);
   if (cmd === "nouveau") nouveau(arg);
   else if (cmd && !existsSync(join(A, "index.md"))) console.log("Premier lancement : lis equipe/coach.md, puis lance « nouveau <sujet> ».");
   else if (cmd === "preuve") preuve(arg);
+  else if (["ouvrir", "cloturer", "paquet"].includes(cmd) && manquants().length) { console.log(manquants().map((f) => `- apprenant/${f} absent`).join("\n") + "\n« nouveau <sujet> » recrée ce qui manque, sans rien écraser."); process.exit(1); }
   else if (cmd === "ouvrir") {
     if (existsSync(verrouSeance) && Date.now() - statSync(verrouSeance).mtimeMs < 4 * 36e5) console.log(`ATTENTION : une séance est déjà ouverte (${txt(verrouSeance)}). Demande à l'apprenant avant d'écrire.`);
     writeFileSync(verrouSeance, JSON.stringify({ depuis: new Date().toISOString() }));
