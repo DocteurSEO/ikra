@@ -1,0 +1,11 @@
+{
+  "id": "aujourdhui",
+  "titre": "Aujourd'hui",
+  "resume": "Où reprendre, le niveau, et les dernières activités à ouvrir d'un clic.",
+  "quand": "début de séance",
+  "params": {},
+  "lit": [
+    "index.md"
+  ],
+  "ecrit": []
+}

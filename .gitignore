@@ -1,0 +1,4 @@
+# Tout ce qui concerne l'apprenant reste sur sa machine.
+/apprenant/
+node_modules/
+.DS_Store

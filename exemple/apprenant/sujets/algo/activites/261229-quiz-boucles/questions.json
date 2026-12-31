@@ -1,0 +1,5 @@
+[
+  { "q": "Combien de fois s'exécute : for (let i = 0; i < 3; i++) ?", "choix": ["2 fois", "3 fois", "4 fois"], "juste": 1, "pourquoi": "i vaut 0, 1, puis 2. À 3, la condition est fausse." },
+  { "q": "Quelles boucles peuvent ne jamais s'arrêter ?", "choix": ["while (true) { }", "for (const x of [1, 2, 3]) { }", "for (let i = 0; i < 10; ) { }"], "juste": [0, 2], "pourquoi": "Dans la dernière, personne ne fait avancer i." },
+  { "q": "Explique à un ami, sans code, à quoi sert une boucle dans une caisse de magasin." }
+]

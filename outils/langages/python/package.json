@@ -1,0 +1,1 @@
+{ "name": "ilearn-python", "private": true, "dependencies": { "pyodide": "314.0.8" } }

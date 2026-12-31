@@ -1,0 +1,18 @@
+{
+  "id": "editeur",
+  "titre": "Éditeur",
+  "resume": "Écrit dans un vrai fichier, avec Monaco.",
+  "quand": "pratiquer, projet",
+  "params": {
+    "fichier": {
+      "requis": true,
+      "aide": "chemin depuis apprenant/, ou ./nom pour un fichier de l'activité"
+    }
+  },
+  "lit": [
+    "{fichier}"
+  ],
+  "ecrit": [
+    "{fichier}"
+  ]
+}

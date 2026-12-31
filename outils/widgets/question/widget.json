@@ -1,0 +1,22 @@
+{
+  "id": "question",
+  "titre": "Questions",
+  "resume": "QCM et questions ouvertes, avec un pari de confiance avant la correction.",
+  "quand": "quiz, rappel, vérifier la compréhension",
+  "params": {
+    "dossier": {
+      "requis": true,
+      "aide": "rempli par « activite »"
+    }
+  },
+  "lit": [
+    "{dossier}/questions.json",
+    "{dossier}/retour.md"
+  ],
+  "ecrit": [
+    "{dossier}/reponse.md"
+  ],
+  "note": {
+    "reponse": "n, certitude (sur, hesitant, hasard), ok (absent si la réponse est un texte)"
+  }
+}

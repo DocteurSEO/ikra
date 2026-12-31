@@ -1,0 +1,32 @@
+{
+  "id": "execution",
+  "titre": "Exécution",
+  "resume": "Lance le fichier dans le navigateur (js, py, c), avec saisie au clavier, pari et tests.",
+  "quand": "pratiquer, déboguer, projet",
+  "params": {
+    "fichier": {
+      "requis": true,
+      "aide": "chemin du code"
+    },
+    "pari": {
+      "defaut": false,
+      "aide": "true : prédire la sortie avant de lancer"
+    },
+    "tests": {
+      "defaut": "",
+      "aide": "./tests.py ou ./tests.js : ajouté après le code, une exception vaut échec"
+    }
+  },
+  "lit": [
+    "{fichier}",
+    "{tests}"
+  ],
+  "ecrit": [],
+  "note": {
+    "execution": "ok, sortie, erreur, pari, pari_juste",
+    "verification": "ok, erreur"
+  },
+  "raccourcis": {
+    "Mod+Enter": "lancer"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Trie les pains à la main</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;grid-template-rows:1fr auto;background:#fff3dc;color:#3b2410;font:18px/1.4 system-ui}
+canvas{width:100%;height:100%;min-height:360px;display:block}
+footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 20px;background:#3b2410;color:#fff3dc}
+button{font:600 18px system-ui;padding:10px 22px;border:0;border-radius:10px;background:#f2a541;color:#3b2410;cursor:pointer}button:disabled{opacity:.4}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}p{margin:0;flex:1 1 220px}
+</style>
+<canvas aria-hidden="true"></canvas>
+<footer><button id="e">Échanger (E)</button><button id="l">Laisser (L)</button><p role="status"></p></footer>
+<script>
+const v = [5, 2, 7, 3, 6, 1, 4], c = document.querySelector("canvas"), g = c.getContext("2d"), dit = document.querySelector("p"), [be, bl] = document.querySelectorAll("button");
+let i = 0, fin = v.length - 1, coups = 0, erreurs = 0, fini = false, glisse = 0;
+const debut = Date.now(), calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const annonce = (t = "") => { dit.textContent = `${t} ${v[i]} et ${v[i + 1]} : que fais-tu ?`; };
+function jouer(echange) {
+  if (fini) return;
+  coups++; const bon = (v[i] > v[i + 1]) === echange;
+  if (!bon) { erreurs++; annonce("Regarde encore : la plus grande doit partir à droite."); return; }
+  if (echange) { [v[i], v[i + 1]] = [v[i + 1], v[i]]; glisse = calme ? 0 : 1; }
+  if (++i >= fin) { i = 0; fin--; }
+  if (fin === 0) { fini = true; be.disabled = bl.disabled = true; dit.textContent = `Trié en ${coups} coups, ${erreurs} erreur${erreurs > 1 ? "s" : ""}.`; parent.postMessage({ type: "fini", donnees: { coups, erreurs, secondes: Math.round((Date.now() - debut) / 1000) } }, "*"); }
+  else annonce("Oui.");
+}
+be.onclick = () => jouer(true); bl.onclick = () => jouer(false);
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "e") jouer(true); if (e.key.toLowerCase() === "l") jouer(false); });
+(function dessine() {
+  const d = devicePixelRatio, L = c.clientWidth, H = c.clientHeight; if (c.width !== L * d || c.height !== H * d) { c.width = L * d; c.height = H * d; }
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, L, H);
+  const pas = Math.min(110, (L - 40) / v.length), x0 = (L - pas * v.length) / 2, u = Math.max(6, Math.min(46, (H - 90) / 7)), sol = H - 34;
+  g.fillStyle = "#e4c591"; g.fillRect(0, sol, L, H - sol); glisse = Math.max(0, glisse - 0.08);
+  v.forEach((n, k) => {
+    const actif = !fini && (k === i || k === i + 1), range = fini || k > fin, x = x0 + k * pas + pas * 0.12, l = pas * 0.76;
+    for (let j = 0; j < n; j++) { // une colonne de n pains
+      const y = sol - (j + 1) * u - (actif ? 8 + glisse * 14 : 0);
+      g.fillStyle = range ? "#7d9b4e" : actif ? "#e07a1f" : "#c98f4e"; g.beginPath(); g.roundRect(x, y + 3, l, u - 5, u * 0.42); g.fill();
+      g.strokeStyle = "#ffffff70"; g.lineWidth = 2; for (const t of [0.3, 0.5, 0.7]) { g.beginPath(); g.moveTo(x + l * t + 4, y + u * 0.25); g.lineTo(x + l * t - 4, y + u * 0.6); g.stroke(); }
+    }
+    g.fillStyle = "#3b2410"; g.font = "700 18px system-ui"; g.textAlign = "center"; g.fillText(n, x + l / 2, sol + 24);
+  });
+  requestAnimationFrame(dessine);
+})();
+annonce();
+</script></html>

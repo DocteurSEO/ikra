@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Exécution</title>
+<script type="module">
+// Origine séparée : ce cadre ne peut ni lire le dossier de l'apprenant, ni appeler internet.
+const parentOrigin = "http://127.0.0.1:" + (Number(location.port) - 1), dire = (m) => parent.postMessage(m, parentOrigin);
+let w, langue, clavier, stop, minuteur;
+function neuf(langage) {
+  w?.terminate(); langue = langage; clavier = new SharedArrayBuffer(4100); stop = new SharedArrayBuffer(1);
+  w = new Worker("/ouvrier.js", { type: "module" });
+  w.onmessage = (e) => { if (["fin", "erreur"].includes(e.data.type)) clearTimeout(minuteur); dire(e.data); };
+  w.onerror = (e) => { dire({ type: "erreur", texte: e.message || "le moteur n'a pas démarré" }); w = null; };
+  w.postMessage({ type: "init", langage, clavier, stop });
+}
+const tuer = () => { w?.terminate(); w = null; dire({ type: "arret", garde: false }); };
+addEventListener("message", ({ origin, data: m }) => {
+  if (origin !== parentOrigin) return;
+  if (m.type === "run") { if (!w || langue !== m.langage) neuf(m.langage); new Uint8Array(stop)[0] = 0; w.postMessage(m); }
+  if (m.type === "ligne") { // réveille l'ouvrier endormi. ponytail: 4096 octets par ligne, file circulaire si un exercice lit davantage
+    const b = new TextEncoder().encode(m.texte).slice(0, 4096), i = new Int32Array(clavier, 0, 1);
+    new Uint8Array(clavier, 4).set(b); Atomics.store(i, 0, b.length); Atomics.notify(i, 0);
+  }
+  if (m.type === "arreter") { // Python s'interrompt proprement ; les autres, ou un Python endormi, sont tués
+    if (langue !== "python") return tuer();
+    new Uint8Array(stop)[0] = 2; clearTimeout(minuteur); minuteur = setTimeout(tuer, 500);
+  }
+});
+dire({ type: "pret" });
+</script>

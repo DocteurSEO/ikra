@@ -1,0 +1,19 @@
+{
+  "id": "page",
+  "titre": "Activité",
+  "resume": "Affiche page.html (jeu 2D ou 3D, simulation) dans un cadre isolé et note son résultat.",
+  "quand": "jeu, simulation, visualisation",
+  "params": {
+    "dossier": {
+      "requis": true,
+      "aide": "rempli par « activite »"
+    }
+  },
+  "lit": [
+    "{dossier}/page.html"
+  ],
+  "ecrit": [],
+  "note": {
+    "resultat": "donnees envoyées par la page : preuve faible, à vérifier"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ilearn-atelier",
+  "private": true,
+  "type": "module",
+  "dependencies": { "marked": "18.0.0", "monaco-editor": "0.58.0", "three": "0.188.0" }
+}

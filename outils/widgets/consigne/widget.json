@@ -1,0 +1,25 @@
+{
+  "id": "consigne",
+  "titre": "Consigne",
+  "resume": "Affiche consigne.md, ouvre les indices un par un, signale « fini » ou « je bloque ».",
+  "quand": "toute activité",
+  "params": {
+    "dossier": {
+      "requis": true,
+      "aide": "rempli par « activite »"
+    },
+    "indices": {
+      "defaut": 5,
+      "aide": "nombre d'indices autorisés ; 0 pour un contrôle"
+    }
+  },
+  "lit": [
+    "{dossier}/consigne.md"
+  ],
+  "ecrit": [],
+  "note": {
+    "indice": "n : rang de l'indice ouvert",
+    "fini": "",
+    "bloque": ""
+  }
+}
