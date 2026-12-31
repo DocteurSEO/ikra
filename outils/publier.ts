@@ -121,7 +121,8 @@ async function publier(arg: string, nom: string | undefined, oui: string | undef
   const { id, manquants } = await appel(f, "POST", "publier", { projet, fichiers: envois.map((e) => [e.chemin, e.sha, e.taille]) });
   const reste = envois.filter((e, i) => manquants.includes(e.sha) && envois.findIndex((x) => x.sha === e.sha) === i);
   await Promise.all(Array.from({ length: 6 }, async () => { for (let e; (e = reste.pop()); ) await appel(f, "PUT", `fichier/${e.sha}`, readFileSync(e.source)); }));
-  await appel(f, "POST", "finir", { id });
+  const fin = await appel(f, "POST", "finir", { id });
+  if (fin.etat === "relecture") return console.log(`\nBien reçu. L'équipe Ikra regarde cette version avant de la mettre en ligne : c'est automatique, pas un reproche. Si une version était déjà en ligne, elle y reste.\nCe qui a été remarqué :\n  ${fin.motifs.join("\n  ")}\nPour savoir où ça en est : publier.ts etat. Le détail est facile à enlever ? Enlève-le et publie à nouveau, sans attendre.`);
   console.log(`\nEn ligne, dans la minute : ${url}`);
 }
 
@@ -134,6 +135,7 @@ async function main() {
     if (e.etat === "attente") return console.log(`${fiche().service}/${e.slug}/ : demande envoyée, pas encore acceptée.`);
     console.log(`${fiche().service}/${e.slug}/ : ${e.etat}, ${poids(e.octets)} sur ${poids(e.quota)}\nSans nouvelle publication ni « garder » : pause le ${jour(e.pause_le)}, effacement le ${jour(e.efface_le)}`);
     for (const p of e.projets) console.log(`  ${p.projet} : ${p.fichiers} fichier(s)`);
+    for (const p of e.relectures ?? []) console.log(`  ${p.projet} : ${p.refusee ? "nouvelle version refusée par l'équipe Ikra. Corrige-la et publie à nouveau" : "nouvelle version en relecture, pas encore en ligne"}`);
   } else if (cmd === "retirer" && a) {
     await accord(`Retirer ${a} d'Internet ?`, a, values.oui, `publier.ts retirer ${a}`);
     await appel(fiche(), "DELETE", `projet/${encodeURIComponent(a)}`);

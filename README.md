@@ -58,7 +58,7 @@ Ton IA ne relit jamais tout. Elle ouvre un index, trouve ce qu'il lui faut, et g
 
 `apprenant/` reste sur ta machine et git l'ignore. En revanche, ta conversation passe par le service d'IA que tu utilises : n'y mets rien que tu ne veux pas lui confier.
 
-Si tu publies un projet, seuls les fichiers que tu as approuvés partent sur `ikra.gogokodo.com`, et tout le monde peut les voir. Ton profil, tes preuves et ton journal ne partent jamais. Sans nouvelles de toi pendant 90 jours, le site est effacé ; tes fichiers restent chez toi.
+Si tu publies un projet, seuls les fichiers que tu as approuvés partent sur `ikra.gogokodo.com`, et tout le monde peut les voir. Chaque envoi passe un contrôle automatique ; une page qui ressemble à un piège attend l'accord de l'équipe. Ton profil, tes preuves et ton journal ne partent jamais. Sans nouvelles de toi pendant 90 jours, le site est effacé ; tes fichiers restent chez toi.
 
 ## Où on en est
 
