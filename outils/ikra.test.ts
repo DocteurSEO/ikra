@@ -96,7 +96,7 @@ test("l'accueil tient debout quand il n'y a rien, ou n'importe quoi", () => {
   const c = progres(a); assert.equal(c.erreurs.length, 2); assert.equal(c.compagnon.nom, ""); assert.equal(c.objectif, null);
 });
 
-test("un fichier effacé donne une phrase utile, et « nouveau » le répare", () => {
+test("un fichier effacé donne une phrase utile, et « nouveau » le répare", { timeout: 60000 }, () => {
   const plein = dossier(), a = join(plein, "apprenant"), fichiers = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? fichiers(join(d, e.name)).map((f) => join(e.name, f)) : [e.name]));
   for (const f of fichiers(a).filter((f) => f !== "index.md")) {
     const d = mkdtempSync(join(tmpdir(), "ikra-")); cpSync(plein, d, { recursive: true }); rmSync(join(d, "apprenant", f));

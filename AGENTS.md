@@ -14,7 +14,7 @@ Tu aides un apprenant à progresser pour de vrai, dans la durée, sur son propre
 | Exercice, quiz, jeu, toute activité | `equipe/activites.md`, `apprenant/profil.md`, l'index du sujet, celui de ses `activites/` |
 | Nouveau sujet, nouveau plan | `equipe/concepteur.md`, `equipe/modeles.md`, `apprenant/profil.md` |
 | Nouveau projet, but qui change, longue absence | `equipe/coach.md`, `apprenant/profil.md` |
-| Outil réutilisable, interface | `equipe/outilleur.md`, `outils/index.md`, `apprenant/widgets/index.md` |
+| Couleurs, interface, outil réutilisable | `equipe/outilleur.md`, `outils/index.md`, `apprenant/widgets/index.md` |
 | Installer, panne, mise à jour | `outils/installer.md` |
 
 `bun` est absent ? Les mêmes commandes marchent avec `node` (22.18 ou plus).

@@ -46,12 +46,12 @@ function contexte(w, menage, activite) {
 // ---------- Dire et fêter ----------
 let finAnnonce;
 function annoncer(t) { $("#annonce").textContent = t; clearTimeout(finAnnonce); finAnnonce = setTimeout(() => { $("#annonce").textContent = ""; }, 5000); }
-function feter(texte) { // des traits de surligneur, 1,8 s, sans jamais prendre un clic ; le texte suffit si l'on préfère le calme
+function feter(texte) { // 1,8 s, sans jamais prendre un clic ; le texte suffit si l'on préfère le calme
   annoncer(texte);
   if (document.hidden || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   $(".paillettes")?.remove();
   const L = innerWidth, H = innerHeight, c = Object.assign(document.createElement("canvas"), { className: "paillettes", width: L, height: H }), g = c.getContext("2d"), h = Math.random, t0 = performance.now();
-  const teintes = ["#ffe45c", "#ffe45c", "#1f7a68", "#ff7a59", "#7fdda3"];
+  const teintes = ["#f0883e", "#ffd33d", "#4493f8", "#3fb950", "#f778ba"];
   const brins = Array.from({ length: 110 }, (_, i) => ({ x: i % 2 ? L : 0, vx: (i % 2 ? -1 : 1) * L * (0.1 + h() * 0.55), vy: -H * (0.7 + h() * 0.75), a: h() * 6, va: h() * 10 - 5, l: 12 + h() * 16, c: teintes[i % 5] }));
   document.body.append(c); setTimeout(() => c.remove(), 2500);
   requestAnimationFrame(function image(t) {
@@ -72,14 +72,19 @@ const partager = () => {
 };
 function regler(t) {
   const o = enObjet(t); if (!o) return alerter("interface.json est illisible : les réglages d'avant sont gardés.");
-  reglages = o; const { theme = "", largeur = "", taille } = o;
-  racine.dataset.theme = theme; racine.dataset.largeur = largeur;
+  reglages = o; const { theme = "", palette = "", largeur = "", taille, accent } = o, sienne = !!accent && CSS.supports("color", accent);
+  Object.assign(racine.dataset, { theme, palette, largeur }); racine.toggleAttribute("data-accent", sienne);
+  sienne ? racine.style.setProperty("--choisie", accent) : racine.style.removeProperty("--choisie"); if (/^#[0-9a-f]{6}$/i.test(accent)) $("#accent").value = accent;
+  direNuit();
   taille >= 12 && taille <= 32 ? racine.style.setProperty("--taille", taille + "px") : racine.style.removeProperty("--taille");
-  for (const i of document.querySelectorAll("#reglages [type=radio]")) i.checked = i.value === String({ theme, largeur, taille: taille ?? 16 }[i.name]);
+  for (const i of document.querySelectorAll("#reglages [type=radio]")) i.checked = i.value === String({ theme, palette, largeur, taille: taille ?? 16 }[i.name]);
   partager();
 }
+const nuit = matchMedia("(prefers-color-scheme:dark)"), sombre = () => (reglages.theme ? reglages.theme === "sombre" : nuit.matches);
+function direNuit() { $("#nuit").setAttribute("aria-pressed", sombre()); }
 const garder = (o) => page.ecrire("interface.json", JSON.stringify({ ...reglages, ...o }, null, 1) + "\n");
 $("#reglages").onchange = ({ target: i }) => (i.id === "compagnon" ? page.ecrire("compagnon.json", JSON.stringify({ ...compagnon, masque: !i.checked })) : garder({ [i.name]: i.name === "taille" ? Number(i.value) : i.value }));
+nuit.onchange = direNuit; $("#nuit").onclick = () => garder({ theme: sombre() ? "clair" : "sombre" }); $("#sans-accent").onclick = () => garder({ accent: undefined });
 page.suivre("compagnon.json", (t) => { compagnon = enObjet(t) ?? {}; $("#compagnon").checked = compagnon.masque !== true; });
 
 function poignee(i) { // entre les colonnes i-1 et i : souris, flèches, Origine et Fin ; double-clic pour revenir au départ

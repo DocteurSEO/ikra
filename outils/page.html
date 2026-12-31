@@ -3,17 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Ikra</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312302b'/%3E%3Cpath d='M7 12h20l-3 13H4z' fill='%23ffe45c'/%3E%3Cpath d='M14 15h4v8h-4zM14 8h4v4h-4z' fill='%2312302b'/%3E%3C/svg%3E">
+<link rel="icon" href="/logo.svg">
 <link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="/interface.css" id="perso">
 <header>
-  <button class="logo" data-va="accueil" tabindex="-1" aria-label="Ikra, retour à l'accueil"><b>Ikra</b><span lang="ar" dir="rtl">اقرأ</span></button>
+  <button class="logo" data-va="accueil" tabindex="-1" aria-label="Ikra, retour à l'accueil"><img src="/logo.svg" alt=""><svg viewBox="76 6 104 52" aria-hidden="true"><path d="M80 27v25M80 13.5v.01M96 11v41M114 27L96.5 41.5M103.5 36.5L115 52M130 52V27M130 38q0-11 12.5-11"/><circle cx="162.5" cy="39.5" r="12.5"/><path d="M175 27v25"/></svg><span lang="ar" dir="rtl">اقرأ</span></button>
   <nav aria-label="Atelier">
     <button id="accueil" data-va="accueil">Accueil</button>
     <button data-va="activite" hidden>Activité</button>
     <button data-va="projet" hidden>Projet</button>
   </nav>
   <p id="ia"></p>
+  <button id="nuit" aria-label="Mode sombre" title="Mode sombre"></button>
   <button popovertarget="reglages">Réglages</button>
 </header>
 <p id="alerte" role="status"></p>
@@ -22,14 +23,18 @@
 <p id="annonce" role="status"></p>
 <div id="reglages" popover aria-label="Réglages">
   <h2>Réglages</h2>
-  <div role="radiogroup" aria-labelledby="r-theme"><span id="r-theme">Couleurs</span>
-    <label><input type="radio" name="theme" value="">Automatiques</label><label><input type="radio" name="theme" value="clair">Claires</label><label><input type="radio" name="theme" value="sombre">Sombres</label></div>
+  <div role="radiogroup" aria-labelledby="r-theme"><span id="r-theme">Mode</span>
+    <label><input type="radio" name="theme" value="">Automatique</label><label><input type="radio" name="theme" value="clair">Clair</label><label><input type="radio" name="theme" value="sombre">Sombre</label></div>
+  <div role="radiogroup" aria-labelledby="r-palette"><span id="r-palette">Couleurs</span>
+    <label><input type="radio" name="palette" value="">GitHub</label><label><input type="radio" name="palette" value="vscode">VS Code</label></div>
+  <div class="rang" style="margin:0 0 16px"><label for="accent"><strong>Ma couleur</strong></label><input type="color" id="accent" name="accent" list="teintes" value="#0969da"><button id="sans-accent">Celle d'origine</button>
+    <datalist id="teintes"><option>#0969da<option>#8250df<option>#bf3989<option>#d4631f<option>#1f883d<option>#0f766e</datalist></div>
   <div role="radiogroup" aria-labelledby="r-taille"><span id="r-taille">Texte</span>
     <label><input type="radio" name="taille" value="14">Petit</label><label><input type="radio" name="taille" value="16">Normal</label><label><input type="radio" name="taille" value="18">Grand</label><label><input type="radio" name="taille" value="21">Très grand</label></div>
   <div role="radiogroup" aria-labelledby="r-largeur"><span id="r-largeur">Largeur</span>
     <label><input type="radio" name="largeur" value="">Automatique</label><label><input type="radio" name="largeur" value="etroite">Étroite</label><label><input type="radio" name="largeur" value="pleine">Pleine</label></div>
   <label class="bascule"><input type="checkbox" id="compagnon" checked>Montrer mon compagnon</label>
-  <p class="doux">Envie d'autre chose ? Demande-le à ton IA : « ajoute un minuteur », « mets les titres en vert ». Elle change l'atelier pour toi.</p>
+  <p class="doux">Envie d'autre chose ? Demande-le à ton IA : « ajoute un minuteur », « mets tout en violet ». Elle change l'atelier pour toi.</p>
 </div>
 <script type="module" src="/page.js"></script>
 </html>

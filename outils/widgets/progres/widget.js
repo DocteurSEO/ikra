@@ -3,10 +3,10 @@ const jour = (d) => new Date(d + "T12:00").toLocaleDateString("fr", { day: "nume
 const fr = (t) => String(t).replace(/(?<=«) | (?=[»:!?;])/g, "\u00a0"); // jamais un guillemet seul en début de ligne
 const e = (n, { textContent = "", ...o } = {}, ...enfants) => { const x = Object.assign(document.createElement(n), o, { textContent: fr(textContent) }); x.append(...enfants.filter(Boolean)); return x; };
 const STYLE = `.mon-objectif{
-.obj{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:.15em 0 .5em;text-wrap:balance;letter-spacing:-.02em}.sur{margin:0;font-weight:600;color:var(--fort)}
+.obj{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:.15em 0 .5em;text-wrap:balance;letter-spacing:-.02em}.sur{margin:0;font-weight:600;color:var(--accent)}
 ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}li{display:flex;gap:10px}.gagnes li{display:block}
 .marque{flex:none;width:1.5em;height:1.5em;border-radius:50%;border:2px solid var(--trait);display:grid;place-items:center;font-size:.85em;line-height:1}.fait .marque{background:var(--bien);border-color:var(--bien);color:var(--carte)}
-progress{width:100%;height:10px;accent-color:var(--bien)}.pas{margin:20px 0;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--fort) 9%,transparent)}.pas p{margin:0 0 10px}.pas [role=status]{margin:10px 0 0}.pas [role=status]:empty{display:none}summary{cursor:pointer;padding:6px 0}}`;
+progress{width:100%;height:10px;accent-color:var(--bien)}.pas{margin:20px 0;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,transparent)}.pas p{margin:0 0 10px}.pas [role=status]{margin:10px 0 0}.pas [role=status]:empty{display:none}summary{cursor:pointer;padding:6px 0}}`;
 
 export default (el, ctx) => {
   const corps = e("div", { className: "mon-objectif" }), etat = e("p", { className: "doux" }); etat.setAttribute("role", "status");

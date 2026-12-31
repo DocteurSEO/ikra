@@ -7,12 +7,12 @@ const YEUX = {
   ravis: `<path d="M73 94q9-12 18 0M109 94q9-12 18 0" fill="none" stroke="#2e211b" stroke-width="4.5" stroke-linecap="round"/>`,
 };
 const dessin = (stade, ravi) => `<svg viewBox="0 ${HAUT[stade]} 200 ${212 - HAUT[stade]}" aria-hidden="true">
-<g class="livre"><path d="M100 196q-38-16-82-6v-14q44-10 82 6q38-16 82-6v14q-44-10-82 6z" fill="var(--fort)"/><path d="M100 188q-36-15-76-6v-10q40-9 76 6q36-15 76-6v10q-40-9-76 6z" fill="#fffaf0" stroke="#d9c7a8"/></g>
+<g class="livre"><path d="M100 196q-38-16-82-6v-14q44-10 82 6q38-16 82-6v14q-44-10-82 6z" fill="var(--accent)"/><path d="M100 188q-36-15-76-6v-10q40-9 76 6q36-15 76-6v10q-40-9-76 6z" fill="#fffaf0" stroke="#d9c7a8"/></g>
 <g transform="translate(100 180) scale(${TAILLE[stade]}) translate(-100 -180)"><g class="corps">
 <g class="queue"><path d="M128 172q46 4 50-34q2-20-12-26q4 20-10 28q-16 8-32 6z" fill="#e6b06c"/><path d="M178 138q2-20-12-26q3 13-3 21q8 6 15 5z" fill="#6b4a37"/></g>
 <path d="M68 178q-4-58 32-58t32 58q-32 10-64 0z" fill="#e6b06c"/><path d="M82 180q-2-44 18-44t18 44q-18 5-36 0z" fill="#fff1dc"/>
 <ellipse cx="84" cy="178" rx="12" ry="7" fill="#fff1dc"/><ellipse cx="116" cy="178" rx="12" ry="7" fill="#fff1dc"/>
-${stade > 1 ? `<path d="M70 124q30 16 60 0l2 11q-32 17-64 0z" fill="var(--fort)"/><path d="M112 134l12 26l-14-3l-6-19z" fill="var(--fort)"/>` : ""}
+${stade > 1 ? `<path d="M70 124q30 16 60 0l2 11q-32 17-64 0z" fill="var(--accent)"/><path d="M112 134l12 26l-14-3l-6-19z" fill="var(--accent)"/>` : ""}
 <g class="tete"><g class="oreilles"><path d="M66 74Q34 40 40 6q32 14 48 50z" fill="#e6b06c"/><path d="M64 62Q46 40 48 19q18 12 30 37z" fill="#f3a994"/><path d="M134 74q32-34 26-68q-32 14-48 50z" fill="#e6b06c"/><path d="M136 62q18-22 16-43q-18 12-30 37z" fill="#f3a994"/></g>
 <path d="M100 46c32 0 48 18 48 40c0 24-26 42-48 42s-48-18-48-42c0-22 16-40 48-40z" fill="#e6b06c"/><path d="M100 98c8-16 44-20 47-6c-3 22-27 36-47 36s-44-14-47-36c3-14 39-10 47 6z" fill="#fff1dc"/>
 ${ravi ? YEUX.ravis : YEUX.ouverts}<ellipse cx="68" cy="107" rx="7" ry="4" fill="#f3a994" opacity=".7"/><ellipse cx="132" cy="107" rx="7" ry="4" fill="#f3a994" opacity=".7"/>

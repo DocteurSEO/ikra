@@ -111,7 +111,7 @@ function interfaceUi(port: number, execution: string) {
       if (o ? o !== moi : q.method !== "GET") return rendre(r, 403, "origine refusée");
       if (q.method === "GET") {
         if (p === "/") return fichier(r, join(OUTILS, "page.html"), { "Content-Security-Policy": CSP });
-        if (p === "/page.js" || p === "/page.css") return fichier(r, join(OUTILS, p));
+        if (p === "/page.js" || p === "/page.css" || p === "/logo.svg") return fichier(r, join(OUTILS, p));
         if (p === "/interface.css") return existsSync(abs("interface.css")) ? fichier(r, abs("interface.css")) : rendre(r, 200, "", { "Content-Type": "text/css" });
         if (p.startsWith("/lib/")) return fichier(r, paquet(join(OUTILS, "node_modules"), p.slice(5)));
         const w = p.match(/^\/widgets\/([\w-]+)\/widget\.js$/); if (w) return fichier(r, join(lieuWidget(w[1]) ?? OUTILS, "widget.js"));

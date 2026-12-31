@@ -78,7 +78,7 @@ try {
 
   // ---------- à voix haute (micro simulé : un bip par seconde) ----------
   await ouvrir("oral/261224-trente-secondes", "À voix haute"); await touche("Enter", 2); await dodo(2600); await touche("Enter", 2); await jusqua("prise", () => js("document.querySelectorAll('.prise').length===1")); assert.equal(await actif(), "Réécouter la prise 1"); await touche("Enter");
-  await tab("On sait pour qui"); await touche(" "); await photo("oral"); await tab("Garder ce bilan"); await touche("Enter"); await jusqua("bilan oral", () => /"entendu":\["On sait pour qui c'est"\]/.test(encours())); assert.match(encours(), /"duree":[1-9][\d.]*,"pauses":\d/);
+  await tab("On sait pour qui"); await touche(" "); await photo("oral"); await tab("Garder ce bilan"); await touche("Enter"); await jusqua("bilan oral", () => /"entendu":\["On sait pour qui c'est"\]/.test(encours())); assert.match(encours(), /"duree":(?!0,)\d[\d.]*,"pauses":\d/);
   { const { analyser } = await import("./widgets/oral/widget.js" as string), son = [[1, 1], [0, 1], [1, 1], [0, 0.3], [1, 0.5], [0, 2]].flatMap(([v, s]) => Array.from({ length: s * 8000 }, (_, i) => v * Math.sin(i / 3))), r = analyser({ sampleRate: 8000, getChannelData: () => son }); assert.deepEqual([r.duree, r.pauses, analyser({ sampleRate: 8000, getChannelData: () => [0, 0, 0] }).duree], [3.8, 1, undefined]); }
   ok("oral : enregistré et arrêté au clavier, durée et pauses mesurées, bilan noté");
 

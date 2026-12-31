@@ -4,8 +4,9 @@ Lis : `outils/index.md`, `apprenant/widgets/index.md`. Écris seulement dans `ap
 ## 1. Prends le plus petit changement qui suffit
 | Besoin | Fais | Où |
 |---|---|---|
-| Texte trop petit, thème, largeur | un réglage de page | `apprenant/interface.json` : `"taille": 19`. Garde ses autres clés, c'est aussi lui qui l'écrit |
-| Une couleur gênante | une variable | `apprenant/interface.css` : `:root { --fort: #7a3cff; }` |
+| Texte trop petit, largeur | un réglage de page | `apprenant/interface.json` : `"taille": 19`. Garde ses autres clés, c'est aussi lui qui l'écrit |
+| Mode sombre, autres couleurs | un réglage de page | même fichier : `"theme"` (`"clair"`, `"sombre"`, `""` suit son ordinateur), `"palette"` (`""` GitHub, `"vscode"`), `"accent": "#8250df"`, sa couleur, rendue lisible toute seule |
+| Une couleur précise, une ambiance à lui | des variables | `apprenant/interface.css` : `:root { --fond: light-dark(#fdf6ff, #14081c); }`, jour puis nuit. Noms en tête de `outils/page.css`. |
 | Un widget trop strict, trop bavard | un réglage | une ligne dans l'en-tête de `consigne.md` : `pari: false` |
 | Voir deux choses ensemble, plus de place | un écran | `apprenant/ecrans/<nom>.json`, partie 2 |
 | Un jeu, une simulation pour une seule activité | `page.html` | `equipe/activites.md` |
@@ -35,7 +36,7 @@ Quatre widgets au plus, `consigne` toujours là. Puis `ecran: <nom>` dans l'en-t
 | `ctx.md(element, texte)` | affiche du Markdown |
 | `ctx.feter?.("fait précis")` | paillettes, pour une réussite prouvée. Garde le `?.` |
 
-Styles prêts : `rang` (ligne de boutons), `fort` (bouton principal), `doux`, `bien`, `mal`, `choix` (case dans un `<label>`). Couleurs : `var(--encre)`, `var(--fond)`, `var(--trait)`, `var(--fort)`, jamais en dur. CSS propre : une balise `<style>` à la fin de ton `innerHTML`.
+Styles prêts : `rang` (ligne de boutons), `fort` (bouton principal), `doux`, `bien`, `mal`, `choix` (case dans un `<label>`). Couleurs : `var(--encre)`, `var(--fond)`, `var(--trait)`, `var(--accent)`, jamais en dur. CSS propre : une balise `<style>` à la fin de ton `innerHTML`.
 Interdits : `onclick="…"` dans le HTML, internet, bibliothèque ajoutée, modèle payant, plus de 150 lignes. Un widget n'en connaît jamais un autre : ils partagent un fichier.
 Changer un widget de base : copie-le sous le même `id` dans `apprenant/widgets/`, il prend sa place.
 ## 4. Vérifier, toujours avant de montrer

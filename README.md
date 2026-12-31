@@ -1,4 +1,4 @@
-# Ikra
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-sombre.svg"><img src="docs/logo.svg" alt="Ikra" height="72"></picture></h1>
 
 **La nouvelle façon d'apprendre : avec ton IA, sur ton propre projet.**
 
@@ -22,7 +22,7 @@ Envie de voir avant ? `bun outils/ui.ts demo` (ou `node outils/ui.ts demo`). Pou
 
 - **Un objectif, et une vraie fête.** Ton tableau de bord montre ton but, ce que tu as déjà prouvé et le prochain pas. Quand l'objectif est atteint, ça se fête.
 - **Un compagnon.** Un petit fennec grandit avec les compétences que tu prouves. Il ne te reproche jamais une absence. Tu peux le nommer, ou le masquer.
-- **Une interface qui s'adapte à toi.** Texte plus grand, autres couleurs, nouvel outil : demande à ton IA, elle change l'atelier pour toi.
+- **Une interface qui s'adapte à toi.** Mode clair ou sombre, couleurs de GitHub, de VS Code ou les tiennes. Texte plus grand, nouvel outil : demande à ton IA, elle change l'atelier pour toi.
 - **Un vrai projet dès le premier jour.** Le tien. Le programme, c'est ton projet découpé en étapes.
 - **La forme qui te convient.** Quiz, cartes de révision, dictée, bug à réparer, page web en direct, jeu en 2D, scène en 3D, geste à faire de tes mains, oral enregistré : ton IA fabrique ce qu'il te faut, quand il le faut.
 - **Un niveau qui ne ment pas.** Il se calcule à partir de ce que tu réussis sans aide, puis à nouveau des semaines plus tard. Ni toi ni l'IA ne pouvez l'écrire à la main.
