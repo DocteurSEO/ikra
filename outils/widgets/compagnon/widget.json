@@ -1,0 +1,14 @@
+{
+  "id": "compagnon",
+  "titre": "Compagnon",
+  "resume": "Un fennec qui grandit avec les compétences prouvées et réagit aux dernières preuves. L'apprenant le nomme et peut le masquer.",
+  "quand": "accueil",
+  "params": {},
+  "lit": [
+    "compagnon.json",
+    "preuves/*.jsonl"
+  ],
+  "ecrit": [
+    "compagnon.json"
+  ]
+}

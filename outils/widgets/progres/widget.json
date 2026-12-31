@@ -1,0 +1,13 @@
+{
+  "id": "progres",
+  "titre": "Mon objectif",
+  "resume": "L'objectif en cours et ses étapes prouvées, ce qui est gagné, le prochain pas d'un clic. Fête un objectif accompli, une seule fois.",
+  "quand": "accueil, début et fin de séance",
+  "params": {},
+  "lit": [
+    "objectifs.json",
+    "index.md",
+    "preuves/*.jsonl"
+  ],
+  "ecrit": []
+}

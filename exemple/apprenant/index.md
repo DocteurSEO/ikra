@@ -1,7 +1,14 @@
-# Démonstration
+---
+maj: 2026-12-30
+schema: 1
+sujet_actif: algo
+---
+# Démonstration, apprenante inventée
+**But** : gérer sa boulangerie sans cahier. **Projet** : la caisse de la boutique. **Rythme** : deux fois 25 minutes.
 
 ## Reprendre ici
-Quatre activités, quatre formes : réparer du code, un quiz, un jeu en 2D, une scène en 3D. Une IA en fabrique d'autres, sur ton sujet et ton projet.
+Le tri des pains, puis la tour qui explose. Une IA fabrique d'autres activités, sur ton sujet et ton projet.
 
 ## Niveau
-Rien n'est mesuré dans la démonstration.
+<!-- auto -->
+<!-- /auto -->

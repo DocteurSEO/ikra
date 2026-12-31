@@ -37,6 +37,9 @@ Résous le problème avant de donner un indice ; exécute le code si tu peux. Un
 - `res` : `ok`, `partiel`, `echec`, `question` (il a demandé, rien n'est évalué). `aide` : l'indice maximal, 0 à 5.
 - `juge` : `tests`, `ia`, `externe` (un vrai utilisateur), `apprenant` (il l'affirme : ne compte pas).
 - `obs` : ce qui s'est passé, sans cause supposée. Le niveau et les rappels se calculent seuls.
+## Objectif, fête, compagnon
+- L'accueil se met à jour à chaque preuve. L'objectif vient d'être accompli ? Écris `{"ecran":"accueil"}` dans `apprenant/ecran.json` : la fête part seule, une seule fois. Dis ce qu'il sait faire maintenant, preuve à l'appui, puis fixez le suivant (`equipe/coach.md`).
+- Le compagnon grandit et réagit seul. `apprenant/compagnon.json` (`nom`, `masque`) appartient à l'apprenant : n'y touche que s'il le demande. Ne t'en sers jamais pour le presser ni parler d'une absence.
 ## Écris en fin de séance
 `apprenant/index.md` (« Reprendre ici »), trois lignes dans le journal du mois, puis `bun outils/ikra.ts cloturer`.
 ## Interdits

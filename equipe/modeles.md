@@ -22,6 +22,8 @@ sujet_actif: javascript
 <!-- auto -->
 <!-- /auto -->
 ```
+## apprenant/objectifs.json et compagnon.json
+Objectifs : écrits par le coach, format dans `equipe/coach.md`. `compagnon.json` (`nom`, `masque`) : écrit par l'atelier, à l'apprenant. `fetes.json` : écrit par l'atelier, n'y touche pas.
 ## apprenant/sujets/<sujet>/index.md
 `# <Sujet>`, puis **Étape en cours** : n/N, livrable, échéance, lien vers `programme.md`. Ensuite `## Lecture de l'IA` et `## Compétences` avec un bloc auto.
 ## apprenant/sujets/<sujet>/competences.json

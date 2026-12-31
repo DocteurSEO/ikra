@@ -1,0 +1,5 @@
+{"id":"261228-1","t":"2026-12-28T18:10","act":"261228-panier","comp":["algo.types"],"ctx":"projet","geste":"reparer","res":"partiel","aide":2,"pari":"sur","min":18,"juge":"tests","obs":"« 5 » + « 3 » lu comme une addition ; corrige un prix sur deux"}
+{"id":"261228-2","t":"2026-12-28T18:25","act":"261228-panier","comp":["algo.types"],"ctx":"projet","geste":"reparer","res":"ok","aide":2,"pari":"sur","min":9,"juge":"tests","obs":"convertit chaque prix avant d'additionner"}
+{"id":"261229-1","t":"2026-12-29T18:05","act":"261229-quiz-boucles","comp":["algo.boucles"],"ctx":"decouverte","geste":"lire","res":"ok","aide":0,"pari":"hesite","min":7,"juge":"tests","obs":"trois réponses justes, une seule annoncée sûre"}
+{"id":"261229-2","t":"2026-12-29T18:30","comp":["algo.boucles"],"ctx":"projet","geste":"faire","res":"ok","aide":1,"min":16,"juge":"ia","obs":"écrit la boucle qui additionne toutes les commandes"}
+{"id":"261230-1","t":"2026-12-30T12:20","comp":["algo.types"],"ctx":"projet","geste":"faire","res":"ok","aide":0,"min":10,"juge":"externe","obs":"une cliente vérifie son ticket : le total est juste"}

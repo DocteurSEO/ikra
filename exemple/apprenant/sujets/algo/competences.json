@@ -1,0 +1,6 @@
+[
+  {"id": "algo.types", "nom": "Texte ou nombre", "prerequis": [], "etape": 1},
+  {"id": "algo.boucles", "nom": "Parcourir une liste", "prerequis": ["algo.types"], "etape": 1},
+  {"id": "algo.tri", "nom": "Trier", "prerequis": ["algo.boucles"], "etape": 2},
+  {"id": "algo.complexite", "nom": "Prévoir la lenteur", "prerequis": ["algo.boucles"], "etape": 2}
+]

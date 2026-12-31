@@ -6,10 +6,12 @@ import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve, sep } from "node:path";
+import { feter, progres } from "./ikra.ts";
 
 const OUTILS = import.meta.dirname, [cmd, arg] = process.argv.slice(2);
 const racine = () => { // la démo travaille sur une copie : rien n'est modifié
   if (cmd !== "demo") return process.env.IKRA ?? join(OUTILS, "..");
+  process.env.IKRA_DATE ??= "2026-12-31"; // les faits de l'exemple sont datés
   const d = mkdtempSync(join(tmpdir(), "ikra-demo-")); cpSync(join(OUTILS, "../exemple"), d, { recursive: true }); return d;
 };
 const brut = join(racine(), "apprenant"); mkdirSync(brut, { recursive: true });
@@ -114,10 +116,12 @@ function interfaceUi(port: number, execution: string) {
         const w = p.match(/^\/widgets\/([\w-]+)\/widget\.js$/); if (w) return fichier(r, join(lieuWidget(w[1]) ?? OUTILS, "widget.js"));
         if (p === "/ecran") return enJson(r, { ...ecran(), execution });
         if (p === "/activites") return enJson(r, activites());
+        if (p === "/progres") return enJson(r, progres(BASE, activites()));
         if (p === "/lire") { const a = abs(f); return enJson(r, { texte: existsSync(a) ? txt(a) : "", existe: existsSync(a), version: version(a) }); }
         if (p === "/flux") { r.writeHead(200, { ...ISOLATION, "Content-Type": "text/event-stream" }); r.write(": ok\n\n"); abonnes.add(r); return void q.on("close", () => abonnes.delete(r)); }
       } else if (q.method === "POST") {
         const b = await corps(q);
+        if (p === "/fete") return enJson(r, feter(BASE)); // les objectifs tout juste accomplis, rendus une seule fois
         if (p === "/noter") { if (b.length > 20000) return rendre(r, 413, "trop long"); noter(JSON.parse(b.toString())); return rendre(r, 200, "ok"); }
         if (p === "/ouvrir") { const a = b.toString(); if (a && !existsSync(abs(dossier(a) + "/consigne.md"))) return rendre(r, 400, "activité inconnue"); ecrire(abs("ecran.json"), JSON.stringify(a ? { activite: a } : { ecran: "accueil" }) + "\n"); return rendre(r, 200, "ok"); }
         if (p === "/ecrire") {

@@ -2,10 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { niveau, retention } from "./ikra.ts";
+import { feter, niveau, progres, retention } from "./ikra.ts";
 import { confine, entete } from "./ui.ts";
 
 const RACINE = join(import.meta.dirname, ".."), SCRIPT = join(RACINE, "outils/ikra.ts");
@@ -76,4 +76,54 @@ test("l'atelier reste dans le dossier et lit l'en-tête d'une consigne", () => {
   const d = mkdtempSync(join(tmpdir(), "ikra-"));
   for (const f of ["../x", "a/../../x", "/../x"]) assert.throws(() => confine(d, f));
   assert.deepEqual(entete("---\ntitre: A : b\npari: true\nindices: 0\n---\nx: 1"), { titre: "A : b", pari: true, indices: 0 });
+});
+
+// Un apprenant posé à la main : ses preuves et ses objectifs, compétences x et y.
+const eleve = (ps: any[], objectifs: any) => {
+  const a = join(mkdtempSync(join(tmpdir(), "ikra-")), "apprenant"); mkdirSync(join(a, "preuves"), { recursive: true }); mkdirSync(join(a, "sujets/s"), { recursive: true });
+  writeFileSync(join(a, "preuves/x.jsonl"), ps.map((x) => JSON.stringify(x)).join("\n") + "\n"); writeFileSync(join(a, "objectifs.json"), typeof objectifs === "string" ? objectifs : JSON.stringify(objectifs));
+  writeFileSync(join(a, "sujets/s/competences.json"), '[{"id":"x","nom":"Ixe"},{"id":"y","nom":"Igrec"}]'); return a;
+};
+const but = (cree: string, ...conditions: any[]) => ({ id: "o", titre: "Le total est juste", cree, date: "2026-12-20", conditions });
+
+test("l'accueil tient debout quand il n'y a rien, ou n'importe quoi", () => {
+  const rien = join(mkdtempSync(join(tmpdir(), "ikra-")), "apprenant"), v = progres(rien);
+  assert.deepEqual([v.objectif, v.gagnes, v.rappels, v.feter, v.erreurs, v.compagnon.stade, v.suite.dire], [null, [], [], [], [], 0, "bonjour"]);
+  assert.deepEqual(feter(rien), []); assert.equal(existsSync(rien), false); // lire ne crée rien
+  const d = dossier(); assert.equal(progres(join(d, "apprenant")).but, ""); // « … » veut dire « pas encore rempli »
+  const a = eleve([null, {}, { t: "hier", comp: ["x"] }, { t: "2026-12-01T10:00" }], "{oups"); mkdirSync(join(a, "sujets/casse")); mkdirSync(join(a, "sujets/vide")); writeFileSync(join(a, "sujets/.DS_Store"), "");
+  for (const [f, t] of [["sujets/casse/competences.json", "[null]"], ["compagnon.json", "null"], ["fetes.json", "7"], ["index.md", ""]]) writeFileSync(join(a, f), t);
+  const c = progres(a); assert.equal(c.erreurs.length, 2); assert.equal(c.compagnon.nom, ""); assert.equal(c.objectif, null);
+});
+
+test("un objectif est accompli quand toutes ses conditions sont prouvées, pas avant", () => {
+  const conds = [{ texte: "seul", comp: "x", niveau: 3 }, { texte: "Sami s'en sert", juge: "externe" }], sami = (j: string, o = {}) => p(j, "ok", 0, { juge: "externe", ctx: "projet", comp: ["y"], ...o });
+  const fini = (ps: any[], ...c: any[]) => progres(eleve(ps, [but("2026-12-01", ...(c.length ? c : conds))])).objectif?.accompli ?? null;
+  assert.equal(fini([p("2026-12-05")]), null);
+  assert.equal(fini([p("2026-12-05"), sami("2026-11-20")]), null); // une vieille preuve ne sert pas deux fois
+  assert.equal(fini([p("2026-12-05"), sami("2026-12-09", { aide: 5 })]), null); // solution donnée
+  assert.equal(fini([p("2026-12-05"), sami("2026-12-09")]), "2026-12-09");
+  assert.equal(fini([p("2026-12-05"), sami("2026-12-09"), p("2026-12-10", "echec"), p("2026-12-11", "echec")]), "2026-12-09"); // un fait prouvé ne se perd pas
+  assert.equal(fini([p("2026-12-05")], { texte: "être fier" }), null); // invérifiable, donc jamais accompli
+  assert.equal(progres(eleve([p("2026-12-05")], [but("2026-12-01")])).objectif, null); // sans condition : refusé, pas accompli d'office
+});
+
+test("la fête a lieu une seule fois, et jamais pour un acquis d'avant l'objectif", () => {
+  const a = eleve([p("2026-12-05")], [but("2026-12-01", { texte: "seul", comp: "x", niveau: 3 })]);
+  assert.deepEqual(progres(a).feter, [{ id: "o", titre: "Le total est juste" }]); assert.equal(feter(a).length, 1);
+  assert.equal(feter(a).length, 0); assert.deepEqual(progres(a).feter, []); assert.equal(progres(a).accomplis.length, 1);
+  const trop = progres(eleve([p("2026-11-05")], [but("2026-12-01", { texte: "seul", comp: "x", niveau: 3 })])); assert.deepEqual(trop.feter, []); assert.match(trop.erreurs[0], /vise plus loin/);
+  const d = dossier(); writeFileSync(join(d, "apprenant/objectifs.json"), JSON.stringify([but("2026-12-31", { texte: "Attendre", comp: "js.async", niveau: 3 })]));
+  assert.match(lance(d, "preuve", JSON.stringify(PREUVE)).stdout, /^261231-1\nObjectif accompli : Le total est juste/); // le tuteur le sait tout de suite
+  assert.equal(lance(d, "cloturer").stdout.trim(), "OK"); assert.match(readFileSync(join(d, "apprenant/index.md"), "utf8"), /Objectif « Le total est juste » : accompli le 2026-12-31/);
+});
+
+test("le compagnon ne rétrécit jamais, et le prochain pas suit les preuves", () => {
+  const act = { id: "261230-tri", activite: "s/261230-tri", titre: "Le tri" }, va = (ps: any[], jour: string) => progres(eleve(ps, "[]"), [act], jour);
+  const haut = [p("2026-12-01"), p("2026-12-02", "echec"), p("2026-12-03", "echec"), p("2026-12-04", "ok", 5)];
+  assert.equal(va(haut.slice(0, 1), "2026-12-31").compagnon.stade, 1); assert.equal(va(haut, "2026-12-31").compagnon.stade, 1);
+  assert.equal(va(haut, "2027-03-31").compagnon.humeur, "retrouvailles");
+  assert.equal(va([p("2026-12-29")], "2026-12-31").suite.activite, "s/261230-tri"); // préparée, pas encore essayée
+  assert.equal(va([p("2026-12-31", "partiel", 0, { act: act.id })], "2026-12-31").suite.raison, "reprise");
+  assert.match(va([p("2026-12-30", "ok", 0, { act: act.id })], "2027-01-20").suite.dire!, /réviser : Ixe/);
 });

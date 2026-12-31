@@ -1,0 +1,11 @@
+[
+  {"id": "caisse-juste", "titre": "La caisse affiche un prix juste", "cree": "2026-12-12", "date": "2026-12-31", "conditions": [
+    {"texte": "Convertir un prix saisi en nombre", "comp": "algo.types", "niveau": 2},
+    {"texte": "Une vraie cliente vérifie son ticket", "juge": "externe", "comp": "algo.types"}
+  ]},
+  {"id": "mille-clients", "titre": "La boutique tient avec 1 000 clients", "cree": "2026-12-30", "date": "2027-01-15", "conditions": [
+    {"texte": "Parcourir toutes les commandes", "comp": "algo.boucles", "niveau": 2},
+    {"texte": "Trier les pains, puis les commandes", "comp": "algo.tri", "niveau": 2},
+    {"texte": "Remplacer le programme qui explose", "comp": "algo.complexite", "niveau": 2}
+  ]}
+]

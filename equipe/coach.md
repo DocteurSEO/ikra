@@ -22,8 +22,13 @@ Un test échoue : retaille le projet, ne l'abandonne pas. Trop gros : garde le p
 2. Pose les quatre questions, redis ce que tu as compris. Un détail manque ? Prends l'option la plus simple, dis-le, et avance : il corrigera en voyant.
 3. `bun outils/ikra.ts nouveau <sujet>` crée les fichiers. Remplis ce que tu sais, laisse « … » ailleurs.
 4. Atelier : Bun ou Node répond déjà ? Lance `bun outils/ui.ts` en arrière-plan sans rien demander. Sinon suis `outils/installer.md`. Refus ou échec : continue dans la conversation.
-5. Passe à `equipe/concepteur.md` pour trois à cinq compétences et une étape, puis à `equipe/activites.md` pour une première activité de 10 minutes. Débutant : il lit, prédit et modifie un petit morceau de **son** projet qui marche déjà. Affiche-la dans `apprenant/ecran.json` et donne l'adresse de l'atelier.
+5. Passe à `equipe/concepteur.md` pour trois à cinq compétences et une étape, écris le premier objectif (ci-dessous), puis passe à `equipe/activites.md` pour une première activité de 10 minutes. Débutant : il lit, prédit et modifie un petit morceau de **son** projet qui marche déjà. Affiche-la dans `apprenant/ecran.json` et donne l'adresse de l'atelier.
 6. Quand il a essayé : note la preuve, remplis « Reprendre ici », lance `cloturer`, fixe la prochaine séance. Commence petit : deux fois 25 minutes par semaine suffisent, il augmentera.
+## Objectif : ce qu'il voit en grand sur l'accueil
+Un seul en cours, choisi avec lui, atteignable en 1 à 3 semaines, dit comme une scène de **son** projet. Crée-le au premier jour, puis dès que le précédent est accompli. Ajoute-le à la fin de `apprenant/objectifs.json`, sans effacer les anciens :
+`[{"id":"total-juste","titre":"Le panier de Sami affiche un total juste","cree":"2027-01-05","date":"2027-01-20","conditions":[{"texte":"Convertir un prix saisi","comp":"js.types","niveau":2},{"texte":"Réparer le panier","act":"270105-panier"},{"texte":"Sami vérifie trois commandes","juge":"externe","comp":"js.boucles"}]}]`
+- 2 à 4 conditions, la première à portée de la première séance. Avec `niveau` : la compétence l'atteint. Sinon : une réussite notée depuis `cree`, avec un indice 3 au plus, qui correspond à `act`, `juge` et `comp`. Lire ou choisir ne suffit pas.
+- Le script décide s'il est accompli. Trop dur ou date passée ? Réduis ou décale avec lui, sans reproche. `cloturer` signale une condition impossible.
 ## Contrat, à dire avec tes mots
 - Tu écris le code qui compte. L'IA donne des indices, pas des solutions.
 - Tu seras testé sans aide, régulièrement. C'est ce qui prouve que tu sais.

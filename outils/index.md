@@ -12,7 +12,9 @@
 
 ## Widgets
 Réglages : `outils/widgets/<id>/widget.json`. Un widget de même nom dans `apprenant/widgets/` remplace celui-ci.
-- `aujourdhui` : où reprendre, le niveau, les dernières activités
+- `progres` : l'objectif, ses étapes prouvées, le prochain pas ; fête un objectif accompli
+- `compagnon` : un fennec qui grandit avec les compétences prouvées
+- `aujourdhui` : où reprendre, les dernières activités
 - `consigne` : l'énoncé, les indices un par un, « fini », « je bloque »
 - `question` : QCM et questions ouvertes, avec pari de confiance
 - `editeur` : écrire dans un vrai fichier, avec Monaco
