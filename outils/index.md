@@ -22,4 +22,4 @@ Réglages : `outils/widgets/<id>/widget.json`. Un widget de même nom dans `appr
 - `page` : jeu 2D, scène 3D ou simulation, dans un cadre isolé
 
 ## Écrans
-`outils/ecrans/` : `accueil`, `pratiquer`, `quiz`, `jeu`, `examen` (sans indice), `projet`. Pour changer une disposition : même nom dans `apprenant/ecrans/`. Couleurs et tailles : `apprenant/interface.css`.
+`outils/ecrans/` : `accueil`, `pratiquer`, `quiz`, `jeu`, `examen` (sans indice), `projet`. Pour changer une disposition : même nom dans `apprenant/ecrans/`. Réglages de l'apprenant : `apprenant/interface.json` (`theme` : `clair` ou `sombre`, `taille` : 12 à 32, `largeur` : `etroite` ou `pleine`, `colonnes`). Pour le reste, `apprenant/interface.css`. L'atelier applique tout sans recharger.

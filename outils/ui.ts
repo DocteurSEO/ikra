@@ -67,7 +67,7 @@ function activites() {
   const s = join(BASE, "sujets"), out: any[] = [];
   for (const sujet of existsSync(s) ? readdirSync(s) : []) {
     const a = join(s, sujet, "activites");
-    for (const id of existsSync(a) ? readdirSync(a) : []) if (existsSync(join(a, id, "consigne.md"))) { const t = entete(txt(join(a, id, "consigne.md"))); out.push({ activite: `${sujet}/${id}`, sujet, titre: t.titre ?? id, forme: t.forme ?? "", id }); }
+    for (const id of existsSync(a) ? readdirSync(a) : []) if (existsSync(join(a, id, "consigne.md"))) { const t = entete(txt(join(a, id, "consigne.md"))); out.push({ activite: `${sujet}/${id}`, sujet, titre: t.titre ?? id, forme: t.forme ?? "", ecran: t.ecran ?? "", id }); }
   }
   return out.sort((x, y) => (x.id < y.id ? 1 : -1)).slice(0, 12);
 }
@@ -125,7 +125,7 @@ function interfaceUi(port: number, execution: string) {
         if (p === "/noter") { if (b.length > 20000) return rendre(r, 413, "trop long"); noter(JSON.parse(b.toString())); return rendre(r, 200, "ok"); }
         if (p === "/ouvrir") { const a = b.toString(); if (a && !existsSync(abs(dossier(a) + "/consigne.md"))) return rendre(r, 400, "activité inconnue"); ecrire(abs("ecran.json"), JSON.stringify(a ? { activite: a } : { ecran: "accueil" }) + "\n"); return rendre(r, 200, "ok"); }
         if (p === "/ecrire") {
-          if (!ecran().colonnes.flat().some((w: any) => w.ecrit.includes(f))) return rendre(r, 403, "fichier non déclaré dans « ecrit »");
+          if (!["interface.json", "compagnon.json"].includes(f) && !ecran().colonnes.flat().some((w: any) => w.ecrit.includes(f))) return rendre(r, 403, "fichier non déclaré dans « ecrit »");
           const a = abs(f), avant = version(a), conflit = avant !== "0" && avant !== u.searchParams.get("v");
           if (conflit) ecrire(a + ".autre-version", readFileSync(a)); // l'IA a écrit entre-temps : on garde les deux
           ecrire(a, b); return enJson(r, { version: version(a), conflit });
@@ -162,8 +162,9 @@ const ecouter = (s: ReturnType<typeof createServer>, port: number) => new Promis
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   if (cmd === "attends") { // l'IA attend « fini » ou « je bloque », 100 s au plus
     const f = join(BASE, "en-cours.md"), date = () => (existsSync(f) ? statSync(f).mtimeMs : 0), t0 = date(), fin = Date.now() + 1000 * Number(arg ?? 100);
-    while (Date.now() < fin && !(date() > t0 && /Signal : (fini|bloque)/.test(txt(f)))) await new Promise((r) => setTimeout(r, 300));
-    console.log(existsSync(f) ? txt(f) : "Rien encore."); process.exit(0);
+    const recu = () => date() > t0 && /Signal : (fini|bloque)/.test(txt(f)), dire = (o: any) => ecrire(join(BASE, "ia.json"), JSON.stringify(o)); // l'atelier montre que l'IA attend, puis qu'elle a reçu
+    dire({ attend: fin }); while (Date.now() < fin && !recu()) await new Promise((r) => setTimeout(r, 300));
+    dire(recu() ? { recu: Date.now() } : {}); console.log(existsSync(f) ? txt(f) : "Rien encore."); process.exit(0);
   }
   for (let port = Number(process.env.PORT ?? 4310), i = 0; ; port += 10) {
     const b = executionUi(port + 1), a = interfaceUi(port, `http://localhost:${port + 1}`);
